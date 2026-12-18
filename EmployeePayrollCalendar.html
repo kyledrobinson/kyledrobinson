@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Payroll Calendar | Kyle Robinson</title>
+  <meta name="description" content="Interface case study: an employee tracking calendar for sick days, off days, and vacation marking, with limitless year navigation, import/export, and locally cached data.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kyledrobinson.com/EmployeePayrollCalendar.html">
+  <meta property="og:site_name" content="Kyle Robinson">
+  <meta property="og:title" content="Employee Payroll Calendar Case Study | Kyle Robinson">
+  <meta property="og:description" content="A compact scheduling interface with live desktop and mobile embeds, year-spanning navigation, and import/export tools.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://kyledrobinson.com/EmployeePayrollCalendar.html">
+  <meta name="twitter:card" content="summary">
+  <script>
+    (function () {
+      const modeKey = "goal3-display-mode";
+      try {
+        document.documentElement.dataset.mode = window.localStorage.getItem(modeKey) || "day";
+      } catch (error) {
+        document.documentElement.dataset.mode = "day";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="ZiggysRotorLogo.css?v=css-carousel-1">
+  <link rel="stylesheet" href="EmployeePayrollCalendar.css?v=calendar-case-3">
+</head>
+<body class="ziggys-page calendar-page">
+  <div id="bubbles" aria-hidden="true"></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="wavyGradient1" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"></stop>
+        <stop offset="55%" stop-color="#4aaeff" stop-opacity="0.54"></stop>
+        <stop offset="100%" stop-color="#1677cf" stop-opacity="0.1"></stop>
+      </linearGradient>
+      <linearGradient id="wavyGradient2" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.48"></stop>
+        <stop offset="60%" stop-color="#84c7ff" stop-opacity="0.44"></stop>
+        <stop offset="100%" stop-color="#1aa5ef" stop-opacity="0.16"></stop>
+      </linearGradient>
+      <linearGradient id="wavyGradient3" x1="1" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#5f6fe8" stop-opacity="0.1"></stop>
+        <stop offset="62%" stop-color="#42c7ff" stop-opacity="0.44"></stop>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0.22"></stop>
+      </linearGradient>
+      <linearGradient id="wavyGradient4" x1="1" y1="1" x2="0" y2="0">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"></stop>
+        <stop offset="55%" stop-color="#1bbf9a" stop-opacity="0.32"></stop>
+        <stop offset="100%" stop-color="#1aa5ef" stop-opacity="0.08"></stop>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <main class="page-shell">
+    <header class="topbar" aria-label="Project navigation">
+      <a class="brand-mark" href="index.html#top" aria-label="Back to Kyle Robinson portfolio home">
+        <span class="brand-orb" aria-hidden="true">K</span>
+        <span>Kyle Robinson</span>
+      </a>
+      <nav class="nav-actions" aria-label="Project actions">
+        <a class="button-link" href="index.html#work-timeline">Back to work</a>
+        <a class="button-link" href="portfolio-goals.html">Project Plan</a>
+        <button class="mode-toggle" id="mode-toggle" type="button" aria-pressed="false">Night Mode</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <article class="panel hero-copy">
+        <p class="kicker">Interface Case Study / Calendar System</p>
+        <h1>Employee Payroll Calendar System</h1>
+        <p class="lede">A compact scheduling interface that looks simple on purpose while carrying employee selection, date marking, and responsive planning views in one portable prototype. It plans any year&mdash;limitless forward and backward&mdash;with full import and export options, and every change is cached locally so the data is right where you left it.</p>
+        <div class="tag-row" aria-label="Project tags">
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>JS</span>
+          <span>Responsive</span>
+          <span>Prototype</span>
+        </div>
+        <dl class="fact-grid" aria-label="Project facts">
+          <div>
+            <dt>Project type</dt>
+            <dd>Employee tracking&mdash;sick days, off days, vacation marking</dd>
+          </div>
+          <div>
+            <dt>Built as</dt>
+            <dd>Standalone front-end prototype</dd>
+          </div>
+          <div>
+            <dt>Responsiveness</dt>
+            <dd>Same planning logic on desktop and phone</dd>
+          </div>
+          <div>
+            <dt>Data</dt>
+            <dd>Any year, import/export, cached locally</dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="panel evidence calendar-mobile-evidence" aria-labelledby="mobile-evidence-title">
+        <p class="kicker" id="mobile-evidence-title">Phone-sized review</p>
+        <p class="section-copy">The mobile view compresses the controls upward, then lets the current month lead the calendar sequence.</p>
+        <figure class="device-preview device-preview-mobile">
+          <figcaption>
+            <span>Mobile version</span>
+            <strong>Current month first</strong>
+          </figcaption>
+          <div class="device-frame device-frame-phone" data-preview-frame data-preview-width="390" data-preview-height="760">
+            <iframe src="employee-payroll-calendar.html?calendarMode=light" title="Mobile version of Employee Payroll Calendar System" loading="eager" data-calendar-frame></iframe>
+          </div>
+        </figure>
+      </article>
+    </section>
+
+    <section class="panel calendar-desktop-evidence" aria-labelledby="desktop-evidence-title">
+      <div class="desktop-evidence-copy">
+        <p class="kicker">Desktop Evidence</p>
+        <h2 id="desktop-evidence-title">Full planning canvas</h2>
+        <p class="section-copy">The desktop version can afford the whole operating surface: toolbar, employee state, code panels, file fields, and a twelve-month planning grid with the current month still called out.</p>
+      </div>
+      <figure class="device-preview device-preview-desktop">
+        <figcaption>
+          <span>Desktop version</span>
+          <strong>Wide calendar system</strong>
+        </figcaption>
+        <div class="device-frame" data-preview-frame data-preview-width="1280" data-preview-height="820">
+          <iframe src="employee-payroll-calendar.html?calendarMode=light" title="Desktop version of Employee Payroll Calendar System" loading="eager" data-calendar-frame></iframe>
+        </div>
+      </figure>
+    </section>
+
+    <section class="panel recommendation calendar-purpose" aria-labelledby="purpose-title">
+      <div>
+        <p class="kicker">Purpose</p>
+        <h2 id="purpose-title">Simple enough to trust. Structured enough to work.</h2>
+        <p>The design goal is not to make the calendar look complex. It is to keep the familiar month grid intact while supporting the operational actions around it: choosing an employee, marking dates, saving records, clearing mistakes, importing data, and exporting the results.</p>
+      </div>
+      <ul class="process-list" aria-label="Calendar process notes">
+        <li>Start with a recognizable calendar model so the user can scan first and learn controls second.</li>
+        <li>Keep action controls close to the work without letting the toolbar dominate the calendar.</li>
+        <li>Separate visual states for selected people, marked days, weekends, hover feedback, and data actions.</li>
+        <li>Preserve the same planning logic across desktop density and mobile review contexts.</li>
+        <li>The layout approach takes its cues from CSS-Tricks&mdash;the grid and spacing patterns started there before being shaped for payroll work.</li>
+      </ul>
+    </section>
+
+    <section class="svg-logo calendar-complexity" aria-labelledby="complexity-title">
+      <p class="kicker">Intrinsic Complications</p>
+      <h2 id="complexity-title">The quiet parts are where the system earns its keep.</h2>
+      <div class="complexity-grid">
+        <article>
+          <span>01</span>
+          <h3>State management</h3>
+          <p>The interface needs to remember who is active, which days are marked, what has changed, and when data should be saved or cleared.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>Calendar density</h3>
+          <p>Twelve months can become visual noise quickly, so spacing, hierarchy, and weekend treatment all have to stay restrained.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>Tool pressure</h3>
+          <p>Search, lists, new records, imports, exports, and destructive actions compete for space in a toolbar that still needs to feel calm.</p>
+        </article>
+        <article>
+          <span>04</span>
+          <h3>Responsive behavior</h3>
+          <p>The mobile read has to compress the system without pretending a phone is the same planning surface as a desktop screen.</p>
+        </article>
+      </div>
+      <a class="artifact-link" href="employee-payroll-calendar.html" target="_blank" rel="noopener">Open live artifact</a>
+    </section>
+
+    <footer class="footer-panel" aria-label="Copyright and contact links">
+      <p><strong>&copy; 2026 Kyle Robinson.</strong></p>
+      <nav class="footer-socials" aria-label="Social and contact links">
+        <a class="footer-social-link" href="https://github.com/kyledrobinson" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M12 2.25A9.75 9.75 0 0 0 8.92 21.26c.49.09.67-.21.67-.47v-1.67c-2.74.6-3.32-1.17-3.32-1.17-.45-1.14-1.1-1.44-1.1-1.44-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.33 1.08 2.9.82.09-.64.35-1.08.63-1.33-2.19-.25-4.5-1.1-4.5-4.87 0-1.08.39-1.96 1.02-2.65-.1-.25-.44-1.26.1-2.62 0 0 .83-.27 2.72 1.01a9.42 9.42 0 0 1 4.96 0c1.89-1.28 2.72-1.01 2.72-1.01.54 1.36.2 2.37.1 2.62.63.69 1.02 1.57 1.02 2.65 0 3.78-2.31 4.62-4.51 4.86.36.31.68.92.68 1.86v2.76c0 .26.18.57.68.47A9.75 9.75 0 0 0 12 2.25Z"/>
+          </svg>
+        </a>
+        <a class="footer-social-link" href="https://x.com/Kyle_D_Robinson" target="_blank" rel="noopener" aria-label="X">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M14.2 10.16 21.8 2h-1.8l-6.6 7.08L8.13 2H2.05l7.97 10.7L2.05 21.25h1.8l6.97-7.48 5.57 7.48h6.08l-8.27-11.09Zm-2.47 2.65-.8-1.07L4.5 3.36h2.77l5.18 6.95.8 1.07 6.75 8.55h-2.77l-5.5-7.12Z"/>
+          </svg>
+        </a>
+        <a class="footer-social-link" href="https://www.youtube.com/@FunDumb/playlists" target="_blank" rel="noopener" aria-label="YouTube playlists">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M21.6 7.2a3.04 3.04 0 0 0-2.14-2.15C17.57 4.55 12 4.55 12 4.55s-5.57 0-7.46.5A3.04 3.04 0 0 0 2.4 7.2 31.83 31.83 0 0 0 1.9 12a31.83 31.83 0 0 0 .5 4.8 3.04 3.04 0 0 0 2.14 2.15c1.89.5 7.46.5 7.46.5s5.57 0 7.46-.5a3.04 3.04 0 0 0 2.14-2.15 31.83 31.83 0 0 0 .5-4.8 31.83 31.83 0 0 0-.5-4.8ZM10 15.5v-7l6 3.5-6 3.5Z"/>
+          </svg>
+        </a>
+        <a class="footer-social-link" href="mailto:hello@kyledrobinson.com" aria-label="Email hello@kyledrobinson.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M4.75 5.5h14.5A2.75 2.75 0 0 1 22 8.25v7.5a2.75 2.75 0 0 1-2.75 2.75H4.75A2.75 2.75 0 0 1 2 15.75v-7.5A2.75 2.75 0 0 1 4.75 5.5Zm0 1.5c-.25 0-.49.07-.69.2l7.37 5.05c.35.24.79.24 1.14 0l7.37-5.05c-.2-.13-.44-.2-.69-.2H4.75Zm15.75 2.02-7.08 4.85a2.5 2.5 0 0 1-2.84 0L3.5 9.02v6.73c0 .69.56 1.25 1.25 1.25h14.5c.69 0 1.25-.56 1.25-1.25V9.02Z"/>
+          </svg>
+        </a>
+      </nav>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const modeKey = "goal3-display-mode";
+      const modeToggle = document.getElementById("mode-toggle");
+      const frames = Array.from(document.querySelectorAll("[data-preview-frame]"));
+
+      function setMode(mode) {
+        const nextMode = mode === "night" ? "night" : "day";
+        document.documentElement.dataset.mode = nextMode;
+
+        if (modeToggle) {
+          modeToggle.textContent = nextMode === "night" ? "Day Mode" : "Night Mode";
+          modeToggle.setAttribute("aria-pressed", nextMode === "night" ? "true" : "false");
+        }
+
+        try {
+          window.localStorage.setItem(modeKey, nextMode);
+        } catch (error) {
+          // Storage is optional. The current session still switches modes.
+        }
+      }
+
+      function updateFrame(frame) {
+        const iframe = frame.querySelector("iframe");
+        const previewWidth = Number(frame.dataset.previewWidth) || 1280;
+        const previewHeight = Number(frame.dataset.previewHeight) || 820;
+        const availableWidth = frame.clientWidth || previewWidth;
+        const scale = Math.min(1, availableWidth / previewWidth);
+
+        frame.style.setProperty("--preview-scale", String(scale));
+        frame.style.height = `${Math.ceil(previewHeight * scale)}px`;
+
+        if (iframe) {
+          iframe.style.width = `${previewWidth}px`;
+          iframe.style.height = `${previewHeight}px`;
+        }
+      }
+
+      if (modeToggle) {
+        modeToggle.addEventListener("click", function () {
+          setMode(document.documentElement.dataset.mode === "night" ? "day" : "night");
+        });
+      }
+
+      frames.forEach(updateFrame);
+
+      if ("ResizeObserver" in window) {
+        const observer = new ResizeObserver(function (entries) {
+          entries.forEach(function (entry) {
+            updateFrame(entry.target);
+          });
+        });
+        frames.forEach(function (frame) {
+          observer.observe(frame);
+        });
+      } else {
+        window.addEventListener("resize", function () {
+          frames.forEach(updateFrame);
+        }, { passive: true });
+      }
+
+      setMode(document.documentElement.dataset.mode);
+
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const script = document.createElement("script");
+        script.src = "wavyLines.js";
+        script.defer = true;
+        document.body.appendChild(script);
+      }
+    })();
+  </script>
+</body>
+</html>

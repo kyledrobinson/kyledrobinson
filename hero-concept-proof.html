@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="day">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kyle Robinson — Hero concept (Press Proof)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3efe6;
+    --paper-2:#ece6d8;
+    --ink:#16140f;
+    --ink-soft:#5a554a;
+    --line:#c9c1ae;
+    --cyan:#00a7e1;
+    --magenta:# e6007e;
+    --magenta:#e6007e;
+    --yellow:#ffd400;
+    --key:#16140f;
+    --serif:"Fraunces", Georgia, serif;
+    --mono:"Space Mono", ui-monospace, monospace;
+    --max:1180px;
+  }
+  :root[data-mode="night"]{
+    --paper:#14130f;
+    --paper-2:#1c1a15;
+    --ink:#f4efe2;
+    --ink-soft:#a9a290;
+    --line:#3a362c;
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html,body{margin:0;}
+  body{
+    min-height:100vh;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--serif);
+    -webkit-font-smoothing:antialiased;
+    padding:clamp(14px,2.4vw,30px);
+  }
+
+  /* ---- proof frame with crop marks ---- */
+  .proof{
+    position:relative;
+    width:min(var(--max),100%);
+    margin:0 auto;
+    border:1px solid var(--line);
+    background:
+      repeating-linear-gradient(0deg,transparent 0 38px,rgba(0,0,0,0.012) 38px 39px),
+      var(--paper);
+    padding:clamp(22px,3.4vw,46px);
+  }
+  :root[data-mode="night"] .proof{
+    background:
+      repeating-linear-gradient(0deg,transparent 0 38px,rgba(255,255,255,0.02) 38px 39px),
+      var(--paper);
+  }
+  .crop{position:absolute;width:26px;height:26px;pointer-events:none;}
+  .crop::before,.crop::after{content:"";position:absolute;background:var(--ink);}
+  .crop::before{width:100%;height:1.5px;}
+  .crop::after{height:100%;width:1.5px;}
+  .crop.tl{top:-13px;left:-13px;}
+  .crop.tr{top:-13px;right:-13px;}.crop.tr::before{right:0;}.crop.tr::after{right:0;}
+  .crop.bl{bottom:-13px;left:-13px;}.crop.bl::before{bottom:0;}
+  .crop.br{bottom:-13px;right:-13px;}.crop.br::before{bottom:0;right:0;}.crop.br::after{right:0;}
+
+  /* ---- production strip ---- */
+  .runline{
+    display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;
+    font-family:var(--mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--ink-soft);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:clamp(22px,3vw,40px);
+  }
+  .runline b{color:var(--ink);font-weight:700;}
+  .runline .reg{display:inline-flex;align-items:center;gap:7px;}
+  .reg-target{width:14px;height:14px;flex:0 0 auto;}
+
+  /* ---- hero grid ---- */
+  .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,0.95fr);gap:clamp(24px,3vw,48px);align-items:center;}
+  @media(max-width:820px){.hero{grid-template-columns:1fr;}}
+
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;letter-spacing:0.22em;text-transform:uppercase;
+    color:var(--magenta);margin:0 0 18px;display:inline-flex;align-items:center;gap:9px;
+  }
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--magenta);}
+
+  h1{
+    margin:0;
+    font-family:var(--serif);
+    font-optical-sizing:auto;
+    font-weight:900;
+    font-size:clamp(2.7rem,6.4vw,5.2rem);
+    line-height:0.98;
+    letter-spacing:-0.02em;
+  }
+  h1 em{font-style:italic;font-weight:900;}
+  h1 .press{position:relative;white-space:nowrap;color:var(--cyan);}
+  h1 .press::after{
+    content:"";position:absolute;left:0;right:0;bottom:0.06em;height:0.16em;
+    background:
+      radial-gradient(circle, var(--yellow) 38%, transparent 40%) 0 0/9px 9px repeat-x;
+    opacity:0.9;
+  }
+
+  .lede{
+    max-width:46ch;margin:clamp(20px,2.4vw,30px) 0 0;
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(1.06rem,1.5vw,1.3rem);line-height:1.55;color:var(--ink-soft);
+  }
+  .lede strong{color:var(--ink);font-weight:600;}
+
+  /* ---- ink swatches (roles) ---- */
+  .swatches{display:flex;flex-wrap:wrap;gap:10px;margin:clamp(22px,2.6vw,32px) 0 0;}
+  .swatch{
+    display:inline-flex;align-items:center;gap:9px;
+    border:1px solid var(--line);background:var(--paper-2);
+    padding:8px 13px 8px 9px;
+    font-family:var(--mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink);
+  }
+  .swatch i{width:15px;height:15px;display:block;border:1px solid rgba(0,0,0,0.25);}
+  .s-c i{background:var(--cyan);}.s-m i{background:var(--magenta);}
+  .s-y i{background:var(--yellow);}.s-k i{background:var(--key);}
+  :root[data-mode="night"] .s-k i{background:#e9e3d4;}
+
+  /* ---- CTAs ---- */
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin:clamp(26px,3vw,38px) 0 0;}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none;
+    font-family:var(--mono);font-size:13px;letter-spacing:0.08em;text-transform:uppercase;
+    padding:14px 22px;border:1.5px solid var(--ink);color:var(--ink);background:transparent;
+    transition:transform .15s ease,background .15s ease,color .15s ease;
+  }
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink);}
+  .btn.solid{background:var(--ink);color:var(--paper);}
+  .btn.solid:hover{box-shadow:4px 4px 0 var(--magenta);}
+
+  /* ---- right: the proof sheet ---- */
+  .sheet-wrap{display:flex;justify-content:center;}
+  .sheet{
+    position:relative;width:min(100%,420px);aspect-ratio:4/5;background:#fbf9f3;
+    border:1px solid var(--line);transform:rotate(-2.4deg);
+    box-shadow:14px 18px 0 rgba(0,0,0,0.06);
+    padding:26px 24px;display:flex;flex-direction:column;
+    animation:floatSheet 9s ease-in-out infinite;
+  }
+  :root[data-mode="night"] .sheet{background:#211e18;box-shadow:14px 18px 0 rgba(0,0,0,0.4);}
+  .sheet .scrop{position:absolute;width:16px;height:16px;}
+  .sheet .scrop::before,.sheet .scrop::after{content:"";position:absolute;background:var(--ink-soft);}
+  .sheet .scrop::before{width:100%;height:1px;top:50%;}
+  .sheet .scrop::after{height:100%;width:1px;left:50%;}
+  .sheet .scrop.a{top:8px;left:8px;}.sheet .scrop.b{top:8px;right:8px;}
+  .sheet .scrop.c{bottom:42px;left:8px;}.sheet .scrop.d{bottom:42px;right:8px;}
+
+  .sheet-mark{
+    margin:auto 0;text-align:center;font-family:var(--serif);font-weight:900;
+    font-size:clamp(2.4rem,7vw,3.4rem);line-height:0.92;letter-spacing:-0.03em;color:var(--ink);
+  }
+  .sheet-mark span{display:block;font-family:var(--mono);font-weight:400;font-size:11px;
+    letter-spacing:0.3em;text-transform:uppercase;color:var(--ink-soft);margin-top:14px;}
+  .halftone{
+    position:absolute;right:18px;top:18px;width:92px;height:92px;border-radius:50%;
+    background:radial-gradient(circle,var(--magenta) 30%,transparent 32%) 0 0/7px 7px;
+    opacity:0.85;mix-blend-mode:multiply;animation:spin 60s linear infinite;
+  }
+  :root[data-mode="night"] .halftone{mix-blend-mode:screen;}
+  .stamp{
+    position:absolute;left:50%;top:54%;transform:translate(-50%,-50%) rotate(-13deg);
+    border:2.5px solid var(--magenta);color:var(--magenta);
+    font-family:var(--mono);font-weight:700;font-size:15px;letter-spacing:0.22em;
+    padding:7px 14px;text-transform:uppercase;opacity:0.92;border-radius:3px;
+  }
+  .cmyk-bar{position:absolute;left:0;right:0;bottom:0;height:30px;display:grid;grid-template-columns:repeat(4,1fr);}
+  .cmyk-bar i{display:block;}
+  .cmyk-bar i:nth-child(1){background:var(--cyan);}
+  .cmyk-bar i:nth-child(2){background:var(--magenta);}
+  .cmyk-bar i:nth-child(3){background:var(--yellow);}
+  .cmyk-bar i:nth-child(4){background:var(--key);}
+  :root[data-mode="night"] .cmyk-bar i:nth-child(4){background:#e9e3d4;}
+
+  .mode{position:absolute;top:14px;right:16px;font-family:var(--mono);font-size:11px;
+    letter-spacing:0.12em;text-transform:uppercase;background:transparent;border:1px solid var(--line);
+    color:var(--ink-soft);padding:7px 11px;cursor:pointer;z-index:5;}
+
+  /* ---- ambient floating ink ---- */
+  .runline,.hero{position:relative;z-index:1;}
+  .ink-float{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+  .ink-float i{position:absolute;display:block;border-radius:50%;opacity:0.32;mix-blend-mode:multiply;}
+  :root[data-mode="night"] .ink-float i{mix-blend-mode:screen;opacity:0.4;}
+  .ink-float .reg-float{border-radius:0;opacity:0.28;color:var(--ink-soft);}
+  @keyframes floatA{0%,100%{transform:translate(0,0)}50%{transform:translate(8px,-26px)}}
+  @keyframes floatB{0%,100%{transform:translate(0,0)}50%{transform:translate(-12px,-18px)}}
+  @keyframes floatC{0%,100%{transform:translate(0,0)}50%{transform:translate(6px,22px)}}
+  @keyframes floatSheet{0%,100%{transform:rotate(-2.4deg) translateY(0)}50%{transform:rotate(-1.3deg) translateY(-12px)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* ---- exact-balance mobile ---- */
+  @media(max-width:820px){
+    .hero{text-align:center;}
+    .eyebrow{display:inline-flex;justify-content:center;}
+    h1{font-size:clamp(2.2rem,10vw,3.6rem);}
+    .lede{margin-left:auto;margin-right:auto;}
+    .swatches{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:420px;margin-left:auto;margin-right:auto;}
+    .swatch{justify-content:flex-start;}
+    .cta-row{flex-direction:column;align-items:stretch;max-width:420px;margin-left:auto;margin-right:auto;gap:12px;}
+    .btn{width:100%;justify-content:center;}
+    .sheet-wrap{margin-top:8px;}
+    .sheet{transform:none;margin:0 auto;animation:floatSheetFlat 9s ease-in-out infinite;}
+  }
+  @keyframes floatSheetFlat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+  @media(prefers-reduced-motion:reduce){
+    .sheet,.ink-float i,.halftone{animation:none !important;}
+  }
+</style>
+</head>
+<body>
+  <button class="mode" id="mode" aria-label="Toggle day and night">Lights</button>
+  <div class="proof">
+    <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+
+    <div class="ink-float" aria-hidden="true">
+      <i style="width:13px;height:13px;background:var(--cyan);left:62%;top:18%;animation:floatA 11s ease-in-out infinite;"></i>
+      <i style="width:9px;height:9px;background:var(--magenta);left:48%;top:64%;animation:floatB 14s ease-in-out infinite;"></i>
+      <i style="width:16px;height:16px;background:var(--yellow);left:88%;top:46%;animation:floatC 13s ease-in-out infinite .6s;"></i>
+      <i style="width:7px;height:7px;background:var(--cyan);left:8%;top:80%;animation:floatB 12s ease-in-out infinite .9s;"></i>
+      <i style="width:11px;height:11px;background:var(--magenta);left:30%;top:30%;animation:floatC 16s ease-in-out infinite;"></i>
+      <svg class="reg-float" style="position:absolute;left:78%;top:74%;width:20px;height:20px;animation:spin 50s linear infinite;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M12 2v20M2 12h20" stroke="currentColor" stroke-width="1.2"/></svg>
+    </div>
+
+    <div class="runline">
+      <span class="reg">
+        <svg class="reg-target" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 1v22M1 12h22" stroke="currentColor" stroke-width="1.4"/></svg>
+        Press proof
+      </span>
+      <span>Job&nbsp;<b>KDR-26</b> · Portfolio · 4/0 CMYK · 100%</span>
+      <span><b>Kyle&nbsp;D.&nbsp;Robinson</b> — Toronto</span>
+    </div>
+
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span>Designer · Developer · Printer</p>
+        <h1>I design it,<br>build it,<br>then <span class="press">send&nbsp;it&nbsp;to&nbsp;press.</span></h1>
+        <p class="lede">Fifteen years of making things for <strong>screens and paper</strong> — identity, front-end builds, and real print production. No apologies, no &ldquo;coming soon.&rdquo; Just the proof.</p>
+
+        <div class="swatches">
+          <span class="swatch s-c"><i></i>Graphic design</span>
+          <span class="swatch s-m"><i></i>Front-end dev</span>
+          <span class="swatch s-y"><i></i>Print production</span>
+          <span class="swatch s-k"><i></i>Photography</span>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn solid" href="#">See the work →</a>
+          <a class="btn" href="#">Start a job ticket</a>
+        </div>
+      </div>
+
+      <div class="sheet-wrap">
+        <div class="sheet" aria-label="Sample press proof of the Kyle Robinson wordmark">
+          <span class="scrop a"></span><span class="scrop b"></span><span class="scrop c"></span><span class="scrop d"></span>
+          <span class="halftone"></span>
+          <div class="sheet-mark">KR<span>Wordmark · v.3</span></div>
+          <span class="stamp">Approved</span>
+          <div class="cmyk-bar"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const root=document.documentElement,b=document.getElementById('mode');
+    b.addEventListener('click',()=>{root.dataset.mode=root.dataset.mode==='night'?'day':'night';
+      b.textContent=root.dataset.mode==='night'?'Day':'Lights';});
+  </script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Knurled Grip Cylinder Playground | Kyle Robinson</title>
+  <meta name="description" content="Interactive parametric 3D playground for a knurled cylinder with wavy grip geometry by Kyle Robinson.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kyledrobinson.com/knurled-grip-cylinder.html">
+  <meta property="og:site_name" content="Kyle Robinson">
+  <meta property="og:title" content="Knurled Grip Cylinder Playground | Kyle Robinson">
+  <meta property="og:description" content="A live Three.js playground: tune knurl, taper, and wave-grip parameters and copy OpenSCAD-style output.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kyledrobinson.com/knurled-grip-cylinder.html">
+  <meta name="twitter:card" content="summary">
+  <script>
+    (function () {
+      const modeKey = "goal3-display-mode";
+
+      try {
+        document.documentElement.dataset.mode = window.localStorage.getItem(modeKey) || "day";
+      } catch (error) {
+        document.documentElement.dataset.mode = "day";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="knurled-grip-cylinder.css">
+  <style id="portfolio-case-study-style-contract">
+    :root {
+      --radius-xl: 32px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --max: 1180px;
+      --project-shell-max: 1220px;
+      --portfolio-style-source: "index.html";
+      --case-study-surface: var(--panel);
+      --case-study-surface-strong: var(--panel-strong);
+      --case-study-border: var(--line);
+      --case-study-border-bright: var(--line-bright);
+      --case-study-copy: var(--text);
+      --case-study-muted: var(--muted);
+      --case-study-accent: var(--cyan);
+      --case-study-success: var(--green);
+    }
+
+    body.playground-body {
+      --case-study-kind: "interactive-parametric-playground";
+      --case-study-project: "knurled-grip-cylinder";
+    }
+
+    .case-study-shell,
+    .case-study-panel,
+    .case-study-tool {
+      color: var(--case-study-copy);
+    }
+  </style>
+</head>
+<body class="playground-body">
+  <div id="bubbles" aria-hidden="true"></div>
+
+  <main class="playground-shell case-study-shell" data-project="knurled-grip-cylinder" data-project-kind="interactive-parametric-playground" data-style-source="index.html" data-working-files="knurled-grip-cylinder.html knurled-grip-cylinder.css knurled-grip-cylinder.js assets/vendor/three-r128.min.js assets/vendor/OrbitControls-r128.js">
+    <header class="project-topbar" aria-label="Project navigation">
+      <a class="brand-mark" href="index.html#top" aria-label="Back to Kyle Robinson portfolio home">
+        <span class="brand-orb" aria-hidden="true">K</span>
+        <span>Kyle Robinson</span>
+      </a>
+      <nav class="project-nav-actions" aria-label="Project actions">
+        <a class="button-link" href="index.html#work-timeline">Back to work</a>
+        <a class="button-link" href="portfolio-goals.html">Project Plan</a>
+        <a class="button-link" href="view-project.html?project=knurled-grip-cylinder">Case notes</a>
+        <button class="mode-toggle" id="project-mode-toggle" type="button" aria-pressed="false">Night Mode</button>
+      </nav>
+    </header>
+
+    <section class="playground-hero" aria-labelledby="playground-title">
+      <div class="hero-copy case-study-panel">
+        <p class="project-kicker">3D Exploration / Parametric Surface Design</p>
+        <h1 id="playground-title">Knurled Grip Cylinder</h1>
+        <p>
+          A portfolio-ready customizer for the actual parametric object: tapered cylinder body, fine diamond knurl,
+          wavy underside grip ridges, circular border, bevels, and material tone all redraw in real time.
+        </p>
+      </div>
+      <aside class="hero-facts case-study-panel" aria-label="Project summary">
+        <dl>
+          <div>
+            <dt>Source object</dt>
+            <dd>Knurled cylinder with wavy grip bottom</dd>
+          </div>
+          <div>
+            <dt>Built as</dt>
+            <dd>Static Three.js playground from SCAD parameters</dd>
+          </div>
+          <div>
+            <dt>Output</dt>
+            <dd>Live preview plus OpenSCAD parameter block</dd>
+          </div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="playground-workbench" aria-label="Interactive 3D knurled cylinder playground">
+      <div class="model-stage case-study-tool">
+        <div class="stage-header">
+          <p class="project-kicker">Live model</p>
+          <div class="stage-actions" aria-label="Model view actions">
+            <button class="ghost-button" type="button" data-view="front">Side</button>
+            <button class="ghost-button" type="button" data-view="top">Top</button>
+            <button class="ghost-button" type="button" data-view="grip">Grip</button>
+          </div>
+        </div>
+        <canvas id="leveler-canvas" aria-label="Interactive 3D knurled cylinder preview" role="img"></canvas>
+        <p class="stage-note" id="stage-note">Drag to inspect. Use Grip for the wavy underside and controls to redraw the part.</p>
+      </div>
+
+      <form class="control-panel case-study-tool" id="leveler-form" aria-label="Knurled cylinder parameters">
+        <div class="control-heading">
+          <p class="project-kicker">Parameters</p>
+          <h2>Tune the surface</h2>
+        </div>
+
+        <fieldset class="preset-field">
+          <legend>Preset</legend>
+          <div class="preset-grid" role="group" aria-label="Choose a knurled cylinder preset">
+            <button class="preset-button is-active" type="button" data-preset="reference">Reference</button>
+            <button class="preset-button" type="button" data-preset="fine">Fine Knurl</button>
+            <button class="preset-button" type="button" data-preset="bold">Bold Wave</button>
+          </div>
+        </fieldset>
+
+        <div class="control-grid" id="control-grid"></div>
+
+        <label class="select-control" for="material-tone">
+          <span>Material tone</span>
+          <select id="material-tone" name="materialTone">
+            <option value="machined">Machined aluminum</option>
+            <option value="black">Matte graphite</option>
+            <option value="brass">Warm brass</option>
+          </select>
+        </label>
+
+        <div class="readout-grid" aria-label="Computed measurements">
+          <div>
+            <span>Total height</span>
+            <strong id="total-height">0 mm</strong>
+          </div>
+          <div>
+            <span>Taper</span>
+            <strong id="footprint">0 mm</strong>
+          </div>
+          <div>
+            <span>Grip rows</span>
+            <strong id="clearance">0 mm</strong>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="case-study-grid" aria-label="Case study details">
+      <article class="panel case-study-panel spread-wide">
+        <p class="spread-eyebrow">Project frame</p>
+        <h2>From parameter file to designed object surface</h2>
+        <p>
+          The OpenSCAD source describes a compact manufactured form: a tapered cylindrical body, side knurling,
+          bottom grip waves, and a border ring. This version turns those parameters into an inspectable product
+          surface with readable controls, immediate feedback, presets, and a copyable parameter block.
+        </p>
+      </article>
+      <article class="panel case-study-panel">
+        <p class="spread-eyebrow">Interaction goal</p>
+        <h2>Make surface decisions legible</h2>
+        <ul class="content-list">
+          <li>Expose taper, knurl density, wave rhythm, ridge spacing, and border proportions.</li>
+          <li>Keep the 3D view large enough to inspect side and underside geometry.</li>
+          <li>Translate slider changes into plain-language fabrication readouts.</li>
+        </ul>
+      </article>
+      <article class="panel case-study-panel scad-panel">
+        <div class="scad-heading">
+          <div>
+            <p class="spread-eyebrow">Generated parameters</p>
+            <h2>OpenSCAD-style output</h2>
+          </div>
+          <button class="button-link" id="copy-scad" type="button">Copy SCAD</button>
+        </div>
+        <pre><code id="scad-output"></code></pre>
+      </article>
+    </section>
+
+    <footer class="footer-panel" aria-label="Copyright and contact links">
+      <p><strong>&copy; 2026 Kyle Robinson.</strong></p>
+      <nav class="footer-socials" aria-label="Social and contact links">
+        <a class="footer-social-link" href="https://github.com/kyledrobinson" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M12 2.25A9.75 9.75 0 0 0 8.92 21.26c.49.09.67-.21.67-.47v-1.67c-2.74.6-3.32-1.17-3.32-1.17-.45-1.14-1.1-1.44-1.1-1.44-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.33 1.08 2.9.82.09-.64.35-1.08.63-1.33-2.19-.25-4.5-1.1-4.5-4.87 0-1.08.39-1.96 1.02-2.65-.1-.25-.44-1.26.1-2.62 0 0 .83-.27 2.72 1.01a9.42 9.42 0 0 1 4.96 0c1.89-1.28 2.72-1.01 2.72-1.01.54 1.36.2 2.37.1 2.62.63.69 1.02 1.57 1.02 2.65 0 3.78-2.31 4.62-4.51 4.86.36.31.68.92.68 1.86v2.76c0 .26.18.57.68.47A9.75 9.75 0 0 0 12 2.25Z"></path>
+          </svg>
+        </a>
+        <a class="footer-social-link" href="https://x.com/Kyle_D_Robinson" target="_blank" rel="noopener" aria-label="X">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M14.2 10.16 21.8 2h-1.8l-6.6 7.08L8.13 2H2.05l7.97 10.7L2.05 21.25h1.8l6.97-7.48 5.57 7.48h6.08l-8.27-11.09Zm-2.47 2.65-.8-1.07L4.5 3.36h2.77l5.18 6.95.8 1.07 6.75 8.55h-2.77l-5.5-7.12Z"></path>
+          </svg>
+        </a>
+        <a class="footer-social-link" href="https://www.youtube.com/@FunDumb/playlists" target="_blank" rel="noopener" aria-label="YouTube playlists">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M21.58 7.19a2.74 2.74 0 0 0-1.93-1.94C17.95 4.8 12 4.8 12 4.8s-5.95 0-7.65.45a2.74 2.74 0 0 0-1.93 1.94A28.5 28.5 0 0 0 2 12a28.5 28.5 0 0 0 .42 4.81 2.74 2.74 0 0 0 1.93 1.94c1.7.45 7.65.45 7.65.45s5.95 0 7.65-.45a2.74 2.74 0 0 0 1.93-1.94A28.5 28.5 0 0 0 22 12a28.5 28.5 0 0 0-.42-4.81ZM10 15.2V8.8l5.2 3.2L10 15.2Z"></path>
+          </svg>
+        </a>
+        <a class="footer-social-link" href="mailto:hello@kyledrobinson.com" aria-label="Email hello@kyledrobinson.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M4.75 5.5h14.5A2.75 2.75 0 0 1 22 8.25v7.5a2.75 2.75 0 0 1-2.75 2.75H4.75A2.75 2.75 0 0 1 2 15.75v-7.5A2.75 2.75 0 0 1 4.75 5.5Zm0 1.5c-.25 0-.49.07-.69.2l7.37 5.05c.35.24.79.24 1.14 0l7.37-5.05c-.2-.13-.44-.2-.69-.2H4.75Zm15.75 2.02-7.08 4.85a2.5 2.5 0 0 1-2.84 0L3.5 9.02v6.73c0 .69.56 1.25 1.25 1.25h14.5c.69 0 1.25-.56 1.25-1.25V9.02Z"></path>
+          </svg>
+        </a>
+      </nav>
+    </footer>
+  </main>
+
+  <script src="assets/vendor/three-r128.min.js"></script>
+  <script src="assets/vendor/OrbitControls-r128.js"></script>
+  <script src="knurled-grip-cylinder.js"></script>
+  <script>
+    (function () {
+      const modeKey = "goal3-display-mode";
+      const modeToggle = document.getElementById("project-mode-toggle");
+
+      function setProjectMode(mode) {
+        const nextMode = mode === "night" ? "night" : "day";
+        document.documentElement.dataset.mode = nextMode;
+
+        if (modeToggle) {
+          modeToggle.textContent = nextMode === "night" ? "Day Mode" : "Night Mode";
+          modeToggle.setAttribute("aria-pressed", nextMode === "night" ? "true" : "false");
+          modeToggle.classList.toggle("is-night", nextMode === "night");
+        }
+
+        try {
+          window.localStorage.setItem(modeKey, nextMode);
+        } catch (error) {
+          // Storage is optional. The page still switches modes in the current session.
+        }
+      }
+
+      if (modeToggle) {
+        modeToggle.addEventListener("click", function () {
+          setProjectMode(document.documentElement.dataset.mode === "night" ? "day" : "night");
+        });
+      }
+
+      setProjectMode(document.documentElement.dataset.mode);
+    })();
+  </script>
+  <script>
+    (function () {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+      }
+
+      const script = document.createElement("script");
+      script.src = "wavyLines.js?v=foot-leveler-playground-1";
+      script.defer = true;
+      document.body.appendChild(script);
+    })();
+  </script>
+</body>
+</html>

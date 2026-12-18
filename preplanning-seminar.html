@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pre-Planning Seminar Mailout | Kyle Robinson</title>
+  <meta name="description" content="A sensitive direct-mail campaign for Turner &amp; Porter Funeral Directors: trifold brochure, seminar letter, and data-merged envelopes produced in InDesign with a CSV-driven .jsx merge.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kyledrobinson.com/preplanning-seminar.html">
+  <meta property="og:site_name" content="Kyle Robinson">
+  <meta property="og:title" content="Pre-Planning Seminar Mailout | Kyle Robinson">
+  <meta property="og:description" content="A sensitive direct-mail campaign: trifold brochure, seminar letter, and data-merged envelopes produced in InDesign with a CSV-driven .jsx merge.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://kyledrobinson.com/preplanning-seminar.html">
+  <meta name="twitter:card" content="summary">
+  <script>
+    (function () {
+      const modeKey = "goal3-display-mode";
+      try {
+        document.documentElement.dataset.mode = window.localStorage.getItem(modeKey) || "day";
+      } catch (error) {
+        document.documentElement.dataset.mode = "day";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="view-project.css?v=ziggys-layout-12">
+  <style>
+    /* Page-scoped styles for the Pre-Planning Seminar case study.
+       Everything leans on the shared view-project.css variables so
+       day and night mode both hold together. */
+    .project-copy-panel h1.case-title {
+      max-width: 14ch;
+      font-size: clamp(2rem, 6.5vw, 4.4rem);
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+
+    .prep-gallery {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 18px;
+      margin: 18px 0 0;
+    }
+
+    .prep-figure {
+      grid-column: span 4;
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid rgba(87, 124, 162, 0.22);
+      border-radius: 20px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(245, 251, 255, 0.68)),
+        rgba(246, 248, 245, 0.96);
+      color: #111418;
+      box-shadow: 0 18px 42px rgba(15, 37, 55, 0.1);
+      transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+    }
+
+    .prep-figure:hover {
+      border-color: var(--line-bright);
+      box-shadow: 0 22px 50px rgba(37, 136, 184, 0.16);
+      transform: translateY(-2px);
+    }
+
+    .prep-figure.prep-figure-wide { grid-column: span 6; }
+
+    .prep-figure a {
+      display: block;
+      background: #fff;
+      border-bottom: 1px solid rgba(17, 20, 24, 0.12);
+    }
+
+    .prep-figure img {
+      display: block;
+      width: 100%;
+      height: clamp(240px, 30vw, 380px);
+      object-fit: contain;
+      object-position: center;
+      background: #fff;
+      padding: 12px;
+    }
+
+    .prep-figure.prep-figure-envelope img {
+      height: clamp(180px, 20vw, 250px);
+    }
+
+    .prep-figure figcaption {
+      padding: 14px 18px 16px;
+    }
+
+    .prep-figure figcaption span {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--blue);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .prep-figure figcaption p {
+      margin: 0;
+      color: #42464c;
+      font-size: 0.9rem;
+      line-height: 1.48;
+    }
+
+    /* Hero mockup at the bottom of the At-a-glance panel. */
+    .prep-hero-figure {
+      margin: 22px 0 0;
+      overflow: hidden;
+      border: 1px solid rgba(87, 124, 162, 0.22);
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 14px 34px rgba(15, 37, 55, 0.1);
+      transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+    }
+
+    .prep-hero-figure:hover {
+      border-color: var(--line-bright);
+      box-shadow: 0 18px 42px rgba(37, 136, 184, 0.16);
+      transform: translateY(-2px);
+    }
+
+    .prep-hero-figure a { display: block; }
+
+    .prep-hero-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #fff;
+    }
+
+    .prep-hero-figure figcaption {
+      padding: 10px 14px 12px;
+      border-top: 1px solid rgba(17, 20, 24, 0.1);
+    }
+
+    .prep-hero-figure figcaption span {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--blue);
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .prep-hero-figure figcaption p {
+      margin: 0;
+      color: #42464c;
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    /* Data-merge evidence: a small themed slice of the cleaned CSV. */
+    .prep-csv-panel {
+      margin: 18px 0 0;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--glass-strong);
+    }
+
+    .prep-csv-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+
+    .prep-csv-head em {
+      font-style: normal;
+      font-weight: 650;
+      letter-spacing: 0.02em;
+      text-transform: none;
+      color: var(--soft);
+    }
+
+    .prep-csv-panel pre {
+      margin: 0;
+      padding: 14px 16px 16px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .prep-csv-panel pre .csv-header { color: var(--blue); font-weight: 700; }
+    .prep-csv-panel pre .csv-dim { color: var(--soft); }
+
+    .prep-steps {
+      counter-reset: prep-step;
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 0;
+    }
+
+    .prep-steps li {
+      position: relative;
+      counter-increment: prep-step;
+      padding: 0 0 14px 44px;
+      color: var(--soft);
+      font-size: 1rem;
+      line-height: 1.62;
+    }
+
+    .prep-steps li::before {
+      content: counter(prep-step);
+      position: absolute;
+      left: 0;
+      top: 1px;
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line-bright);
+      border-radius: 50%;
+      color: var(--blue);
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: var(--control-soft);
+    }
+
+    .prep-privacy-note {
+      margin: 16px 0 0;
+      padding: 12px 16px;
+      border: 1px dashed var(--line-bright);
+      border-radius: 14px;
+      color: var(--soft);
+      font-size: 0.88rem;
+      line-height: 1.55;
+      background: var(--control-soft);
+    }
+
+    /* Lightbox: click any sample to view it large, arrow through the
+       set, and close back to the page. Styled on the shared variables
+       so day and night mode both hold. */
+    .prep-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(12px, 3vw, 40px);
+      background: rgba(6, 18, 30, 0.66);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+
+    :root[data-mode="night"] .prep-lightbox {
+      background: rgba(2, 6, 12, 0.78);
+    }
+
+    .prep-lightbox.is-open { display: flex; }
+
+    .prep-lightbox-frame {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      max-width: min(1080px, 96vw);
+      max-height: 94vh;
+      border: 1px solid var(--line-bright);
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--panel-strong);
+      box-shadow: var(--shadow);
+    }
+
+    .prep-lightbox-stage {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(80, 170, 255, 0.3), transparent 42%),
+        radial-gradient(circle at 86% 6%, rgba(23, 119, 207, 0.22), transparent 38%),
+        radial-gradient(circle at 70% 88%, rgba(27, 191, 154, 0.14), transparent 34%),
+        linear-gradient(135deg, #eef7ff 0%, #e2f1ff 42%, #cfe7ff 72%, #bcdcff 100%);
+    }
+
+    :root[data-mode="night"] .prep-lightbox-stage {
+      background:
+        radial-gradient(circle at 14% 12%, rgba(80, 170, 255, 0.12), transparent 36%),
+        radial-gradient(circle at 84% 8%, rgba(23, 119, 207, 0.1), transparent 32%),
+        linear-gradient(135deg, #0d1118 0%, #101827 55%, #0a1c2a 100%);
+    }
+
+    /* The same wavy-circle background as the rest of the site, scoped to
+       the viewer stage. Paths reuse .bubble-path + the shared gradients. */
+    .prep-lightbox-waves {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .prep-lightbox-waves svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* The shared .bubble-path stroke is tuned for a full viewport; at
+       stage scale it reads as invisible, so weight it up here — and a
+       little more again on small screens. */
+    .prep-lightbox-waves .bubble-path {
+      stroke-width: 1.9;
+      opacity: 0.95;
+    }
+
+    @media (max-width: 640px) {
+      .prep-lightbox-waves .bubble-path {
+        stroke-width: 2.4;
+        opacity: 1;
+      }
+    }
+
+    .prep-lightbox-stage img {
+      position: relative;
+      z-index: 1;
+      display: block;
+      max-width: calc(100% - clamp(28px, 6vw, 72px));
+      max-height: min(68vh, 740px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      margin: clamp(16px, 3vw, 34px);
+      padding: 8px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 24px 60px rgba(15, 37, 55, 0.28);
+    }
+
+    :root[data-mode="night"] .prep-lightbox-stage img {
+      box-shadow: 0 24px 60px rgba(2, 9, 19, 0.6);
+    }
+
+    .prep-lightbox-caption {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 14px 64px 16px 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .prep-lightbox-caption span {
+      color: var(--blue);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    :root[data-mode="night"] .prep-lightbox-caption span {
+      color: rgba(164, 224, 242, 0.85);
+    }
+
+    .prep-lightbox-caption p {
+      margin: 0;
+      color: var(--soft);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .prep-lightbox-count {
+      margin-left: auto;
+      color: var(--soft);
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.08em;
+    }
+
+    .prep-lightbox button {
+      appearance: none;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line-bright);
+      border-radius: 50%;
+      color: var(--text);
+      background: var(--control-bg);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
+    }
+
+    .prep-lightbox button:hover,
+    .prep-lightbox button:focus-visible {
+      border-color: var(--accent);
+      transform: scale(1.06);
+    }
+
+    .prep-lightbox button svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .prep-lightbox-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+    }
+
+    .prep-lightbox-prev,
+    .prep-lightbox-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+    }
+
+    .prep-lightbox-prev { left: 12px; }
+    .prep-lightbox-next { right: 12px; }
+
+    .prep-lightbox-prev:hover,
+    .prep-lightbox-prev:focus-visible,
+    .prep-lightbox-next:hover,
+    .prep-lightbox-next:focus-visible {
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    body.prep-lightbox-locked { overflow: hidden; }
+
+    @media (max-width: 980px) {
+      .prep-figure,
+      .prep-figure.prep-figure-wide { grid-column: span 6; }
+    }
+
+    @media (max-width: 640px) {
+      .prep-figure,
+      .prep-figure.prep-figure-wide { grid-column: span 12; }
+
+      .prep-lightbox { padding: 8px; }
+      .prep-lightbox-caption { padding: 12px 56px 14px 14px; }
+      .prep-lightbox button { width: 38px; height: 38px; }
+    }
+  </style>
+</head>
+<body class="view-project-body">
+  <div id="bubbles" aria-hidden="true"></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="wavyGradient1" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"></stop>
+        <stop offset="55%" stop-color="#4aaeff" stop-opacity="0.54"></stop>
+        <stop offset="100%" stop-color="#1677cf" stop-opacity="0.1"></stop>
+      </linearGradient>
+      <linearGradient id="wavyGradient2" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.48"></stop>
+        <stop offset="60%" stop-color="#84c7ff" stop-opacity="0.44"></stop>
+        <stop offset="100%" stop-color="#1aa5ef" stop-opacity="0.16"></stop>
+      </linearGradient>
+      <linearGradient id="wavyGradient3" x1="1" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#5f6fe8" stop-opacity="0.1"></stop>
+        <stop offset="62%" stop-color="#42c7ff" stop-opacity="0.44"></stop>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0.22"></stop>
+      </linearGradient>
+      <linearGradient id="wavyGradient4" x1="1" y1="1" x2="0" y2="0">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"></stop>
+        <stop offset="55%" stop-color="#1bbf9a" stop-opacity="0.32"></stop>
+        <stop offset="100%" stop-color="#1aa5ef" stop-opacity="0.08"></stop>
+      </linearGradient>
+      <symbol id="vp-badge-app" viewBox="0 0 16 16">
+        <rect x="2.2" y="2.2" width="11.6" height="11.6" rx="2.3" fill="none" stroke="currentColor" stroke-width="1.2"></rect>
+        <path d="M5 5.1h6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></path>
+      </symbol>
+      <symbol id="vp-badge-print" viewBox="0 0 16 16">
+        <path d="M4.4 5.1V2.9h7.2v2.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"></path>
+        <rect x="3.1" y="6.1" width="9.8" height="4.4" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.2"></rect>
+        <path d="M4.7 10.5h6.6v2.6H4.7z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"></path>
+      </symbol>
+      <symbol id="vp-badge-layout" viewBox="0 0 16 16">
+        <rect x="2.5" y="2.5" width="11" height="11" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.2"></rect>
+        <path d="M5.5 2.9v10.2M10.5 2.9v10.2M2.9 6h10.2" fill="none" stroke="currentColor" stroke-width="1.1"></path>
+      </symbol>
+      <symbol id="vp-badge-vector" viewBox="0 0 16 16">
+        <circle cx="4.1" cy="11.7" r="1.5" fill="none" stroke="currentColor" stroke-width="1.2"></circle>
+        <circle cx="12" cy="4.1" r="1.5" fill="none" stroke="currentColor" stroke-width="1.2"></circle>
+        <circle cx="12.1" cy="11.8" r="1.5" fill="none" stroke="currentColor" stroke-width="1.2"></circle>
+        <path d="M5.3 10.8l5.5-5.7M5.6 11.3h4.9" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"></path>
+      </symbol>
+      <symbol id="vp-badge-code" viewBox="0 0 16 16">
+        <path d="M6.1 4.3L2.9 8l3.2 3.7M9.9 4.3L13.1 8l-3.2 3.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main class="project-shell">
+    <header class="project-topbar" aria-label="Project navigation">
+      <a class="brand-mark" href="index.html#top" aria-label="Back to Kyle Robinson portfolio home">
+        <span class="brand-orb" aria-hidden="true">K</span>
+        <span>Kyle Robinson</span>
+      </a>
+      <nav class="project-nav-actions" aria-label="Project actions">
+        <a class="button-link" href="index.html#work-timeline">Back to work</a>
+        <button class="mode-toggle" id="project-mode-toggle" type="button" aria-pressed="false">Night Mode</button>
+      </nav>
+    </header>
+
+    <section class="project-hero">
+      <div class="panel project-copy-panel">
+        <p class="project-kicker">Print Production / Direct Mail</p>
+        <h1 class="case-title">Pre&#8209;Planning Seminar Mailout</h1>
+        <p class="project-summary">A complete direct-mail campaign for Turner &amp; Porter Funeral Directors on a genuinely difficult subject — unclaimed remains in Ontario — inviting retirement and long-term-care representatives to a free Lunch and Learn. Designed in InDesign and produced end to end: trifold brochure, seminar letter, and envelopes addressed by a CSV-driven data merge.</p>
+        <div class="project-badges" aria-label="Project tools and process">
+          <span class="project-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#vp-badge-print"></use></svg><span>Print</span></span>
+          <span class="project-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#vp-badge-layout"></use></svg><span>InDesign</span></span>
+          <span class="project-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#vp-badge-code"></use></svg><span>Data Merge (.jsx)</span></span>
+          <span class="project-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#vp-badge-layout"></use></svg><span>Layout</span></span>
+          <span class="project-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#vp-badge-vector"></use></svg><span>ENV</span></span>
+          <span class="project-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#vp-badge-app"></use></svg><span>Process Management</span></span>
+        </div>
+      </div>
+
+      <aside class="panel project-fact-panel">
+        <p class="project-kicker">At a glance</p>
+        <dl class="fact-grid">
+          <div>
+            <dt>Project type</dt>
+            <dd>Print Production / Information Design</dd>
+          </div>
+          <div>
+            <dt>Deliverables</dt>
+            <dd>Trifold brochure, seminar letter, #10 envelopes with merged addressing</dd>
+          </div>
+          <div>
+            <dt>Production</dt>
+            <dd>InDesign layouts + a .jsx-scripted data merge from a cleaned .csv mailing list</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>Printed and mailed, 2025 seminar season</dd>
+          </div>
+        </dl>
+        <figure class="prep-hero-figure">
+          <a href="assets/preplanning/unclaimed-remains-mailout-hero-v2.webp" aria-label="Open the full mail package mockup at full size">
+            <img src="assets/preplanning/unclaimed-remains-mailout-hero-v2.webp" alt="Mockup of the complete mail package: the seminar letter, the folded trifold brochure, and a stack of addressed envelopes with a Canadian stamp." loading="lazy">
+          </a>
+          <figcaption>
+            <span>The full package</span>
+            <p>Letter, trifold, and merged envelopes as one system.</p>
+          </figcaption>
+        </figure>
+      </aside>
+    </section>
+
+    <section class="project-grid">
+      <article class="panel spread spread-wide">
+        <p class="spread-eyebrow">The brief</p>
+        <h2>A hard subject, handled with restraint</h2>
+        <p>Unclaimed remains in Ontario climbed from 281 cases in 2014 to 1,183 in 2023, and the people most likely to face the question first are the staff of retirement and long-term-care residences. Turner &amp; Porter needed a mail piece that could open that conversation without being morbid or salesy — clear enough to explain the responsibility, calm enough to be left on a front desk, and credible enough to get facility representatives to register for a free Lunch and Learn panel with the Region of Peel, the Office of the Public Guardian and Trustee, the Chief Coroner's Unclaimed Remains Division, and an estate lawyer. The design leans on sequence, white space, and a single restrained blue rather than imagery.</p>
+      </article>
+
+      <article class="panel spread spread-wide">
+        <p class="spread-eyebrow">The samples</p>
+        <h2>Trifold, letter, and merged envelope</h2>
+        <div class="prep-gallery">
+          <figure class="prep-figure">
+            <a href="assets/preplanning/trifold-cover.png" target="_blank" rel="noopener" aria-label="Open trifold cover panel at full size">
+              <img src="assets/preplanning/trifold-cover.png" alt="Trifold brochure cover panel: Unclaimed Remains in Ontario, What You Need to Know, with a line chart of unclaimed bodies rising from 281 in 2014 to 1,183 in 2023." loading="lazy">
+            </a>
+            <figcaption>
+              <span>Trifold &mdash; Cover</span>
+              <p>The data leads. A single sourced chart makes the case before any pitch appears.</p>
+            </figcaption>
+          </figure>
+          <figure class="prep-figure">
+            <a href="assets/preplanning/trifold-inside.png" target="_blank" rel="noopener" aria-label="Open trifold invitation panel at full size">
+              <img src="assets/preplanning/trifold-inside.png" alt="Trifold panel asking what the responsibility is for an unclaimed deceased resident, with the Lunch and Learn invitation and the panel organizations." loading="lazy">
+            </a>
+            <figcaption>
+              <span>Trifold &mdash; Invitation</span>
+              <p>The question the reader is already asking, answered with the panel lineup.</p>
+            </figcaption>
+          </figure>
+          <figure class="prep-figure">
+            <a href="assets/preplanning/trifold-details.png" target="_blank" rel="noopener" aria-label="Open trifold details panel at full size">
+              <img src="assets/preplanning/trifold-details.png" alt="Trifold panel with where and when details, no cost to attend, and registration contact information." loading="lazy">
+            </a>
+            <figcaption>
+              <span>Trifold &mdash; Details</span>
+              <p>Where, when, and how to register — kept scannable for a busy front office.</p>
+            </figcaption>
+          </figure>
+          <figure class="prep-figure prep-figure-wide">
+            <a href="assets/preplanning/letter-cover.png" target="_blank" rel="noopener" aria-label="Open letter cover page at full size">
+              <img src="assets/preplanning/letter-cover.png" alt="Seminar letter cover page with the Unclaimed Remains in Ontario headline and chart above the Turner and Porter footer." loading="lazy">
+            </a>
+            <figcaption>
+              <span>Letter &mdash; Cover</span>
+              <p>The same system at letter scale, so every piece in the envelope reads as one voice.</p>
+            </figcaption>
+          </figure>
+          <figure class="prep-figure prep-figure-wide">
+            <a href="assets/preplanning/letter-invite.png" target="_blank" rel="noopener" aria-label="Open letter invitation page at full size">
+              <img src="assets/preplanning/letter-invite.png" alt="Seminar letter invitation page with the Lunch and Learn details, panel organizations, location, time, and registration deadline." loading="lazy">
+            </a>
+            <figcaption>
+              <span>Letter &mdash; Invitation</span>
+              <p>Full seminar details with a clear register-by deadline and no-cost reassurance.</p>
+            </figcaption>
+          </figure>
+          <figure class="prep-figure prep-figure-wide prep-figure-envelope">
+            <a href="assets/preplanning/envelope-merged-sample.png" target="_blank" rel="noopener" aria-label="Open merged envelope sample at full size">
+              <img src="assets/preplanning/envelope-merged-sample.png" alt="A number ten envelope face addressed to Parkland on the Glen in Mississauga with a sample contact name, one page from the merged print run." loading="lazy">
+            </a>
+            <figcaption>
+              <span>Envelope &mdash; Merged output</span>
+              <p>One page from the ~100-envelope merged print PDF — every facility and contact addressed automatically.</p>
+            </figcaption>
+          </figure>
+        </div>
+        <p class="prep-privacy-note">The envelope shown is real merged output; only the recipient's contact name has been replaced with a sample for privacy.</p>
+      </article>
+
+      <article class="panel spread">
+        <p class="spread-eyebrow">Print production</p>
+        <h2>The CSV-to-envelope pipeline</h2>
+        <ol class="prep-steps">
+          <li>Build and clean the facility mailing list — names, addresses, and postal codes normalized into a merge-ready .csv.</li>
+          <li>Set up the envelope template in InDesign with placeholder fields for each column.</li>
+          <li>Run a .jsx script against the .csv so every row populates the address block — no hand typesetting.</li>
+          <li>Export a single print-ready PDF: one addressed envelope per record, sent straight to production.</li>
+        </ol>
+      </article>
+
+      <article class="panel spread">
+        <p class="spread-eyebrow">The data</p>
+        <h2>Proof in the mailing list</h2>
+        <p>A slice of the cleaned merge file — each row became a finished envelope.</p>
+        <div class="prep-csv-panel">
+          <div class="prep-csv-head">UnclaimedBodiesMailingList_CLEANED.csv <em>~100 rows</em></div>
+          <pre><code><span class="csv-header">IN,Address,City,Prov,Postal</span>
+Parkland on the Glen,1665 The Collegeway,Mississauga,ON,L5L 0A9
+Sunrise of Erin Mills,4046 Erin Mills Pkwy,Mississauga,ON,L5L 2W7
+Wellbrook Place,2180 Speakman Dr,Mississauga,ON,L5K 0B1
+Chartwell Lakeshore,5314 Lakeshore Rd,Burlington,ON,L7L 6L8
+<span class="csv-dim">&hellip; one envelope per row &hellip;</span></code></pre>
+        </div>
+      </article>
+
+      <article class="panel spread spread-wide">
+        <p class="spread-eyebrow">Why it's here</p>
+        <h2>Why this project belongs in the portfolio</h2>
+        <p>It's the most complete recent example of design and production working as one job: sensitive information design in the brochure and letter, then the unglamorous part done properly — a cleaned dataset, a scripted InDesign merge, and a print-ready run of addressed envelopes. Design that ships, all the way to the mailbox.</p>
+      </article>
+    </section>
+
+    <footer class="footer-panel" aria-label="Copyright and contact links">
+      <p><strong>&copy; 2026 Kyle Robinson.</strong></p>
+      <nav class="footer-socials" aria-label="Social and contact links">
+        <a class="footer-social-link" href="https://github.com/kyledrobinson" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M12 2.25A9.75 9.75 0 0 0 8.92 21.26c.49.09.67-.21.67-.47v-1.67c-2.74.6-3.32-1.17-3.32-1.17-.45-1.14-1.1-1.44-1.1-1.44-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.33 1.08 2.9.82.09-.64.35-1.08.63-1.33-2.19-.25-4.5-1.1-4.5-4.87 0-1.08.39-1.96 1.02-2.65-.1-.25-.44-1.26.1-2.62 0 0 .83-.27 2.72 1.01a9.42 9.42 0 0 1 4.96 0c1.89-1.28 2.72-1.01 2.72-1.01.54 1.36.2 2.37.1 2.62.63.69 1.02 1.57 1.02 2.65 0 3.78-2.31 4.62-4.51 4.86.36.31.68.92.68 1.86v2.76c0 .26.18.57.68.47A9.75 9.75 0 0 0 12 2.25Z"/>
+          </svg>
+        </a>
+        <a class="footer-social-link" href="https://x.com/Kyle_D_Robinson" target="_blank" rel="noopener" aria-label="X">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M14.2 10.16 21.8 2h-1.8l-6.6 7.08L8.13 2H2.05l7.97 10.7L2.05 21.25h1.8l6.97-7.48 5.57 7.48h6.08l-8.27-11.09Zm-2.47 2.65-.8-1.07L4.5 3.36h2.77l5.18 6.95.8 1.07 6.75 8.55h-2.77l-5.5-7.12Z"/>
+          </svg>
+        </a>
+        <a class="footer-social-link" href="https://www.youtube.com/@FunDumb/playlists" target="_blank" rel="noopener" aria-label="YouTube playlists">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M21.6 7.2a3.04 3.04 0 0 0-2.14-2.15C17.57 4.55 12 4.55 12 4.55s-5.57 0-7.46.5A3.04 3.04 0 0 0 2.4 7.2 31.83 31.83 0 0 0 1.9 12a31.83 31.83 0 0 0 .5 4.8 3.04 3.04 0 0 0 2.14 2.15c1.89.5 7.46.5 7.46.5s5.57 0 7.46-.5a3.04 3.04 0 0 0 2.14-2.15 31.83 31.83 0 0 0 .5-4.8 31.83 31.83 0 0 0-.5-4.8ZM10 15.5v-7l6 3.5-6 3.5Z"/>
+          </svg>
+        </a>
+        <a class="footer-social-link" href="mailto:hello@kyledrobinson.com" aria-label="Email hello@kyledrobinson.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M4.75 5.5h14.5A2.75 2.75 0 0 1 22 8.25v7.5a2.75 2.75 0 0 1-2.75 2.75H4.75A2.75 2.75 0 0 1 2 15.75v-7.5A2.75 2.75 0 0 1 4.75 5.5Zm0 1.5c-.25 0-.49.07-.69.2l7.37 5.05c.35.24.79.24 1.14 0l7.37-5.05c-.2-.13-.44-.2-.69-.2H4.75Zm15.75 2.02-7.08 4.85a2.5 2.5 0 0 1-2.84 0L3.5 9.02v6.73c0 .69.56 1.25 1.25 1.25h14.5c.69 0 1.25-.56 1.25-1.25V9.02Z"/>
+          </svg>
+        </a>
+      </nav>
+    </footer>
+  </main>
+
+  <div class="prep-lightbox" id="prep-lightbox" role="dialog" aria-modal="true" aria-label="Sample viewer" hidden>
+    <div class="prep-lightbox-frame">
+      <button class="prep-lightbox-close" type="button" aria-label="Close viewer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+      <button class="prep-lightbox-prev" type="button" aria-label="Previous sample">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"></path></svg>
+      </button>
+      <button class="prep-lightbox-next" type="button" aria-label="Next sample">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"></path></svg>
+      </button>
+      <div class="prep-lightbox-stage">
+        <img id="prep-lightbox-image" src="" alt="">
+      </div>
+      <div class="prep-lightbox-caption">
+        <span id="prep-lightbox-label"></span>
+        <p id="prep-lightbox-text"></p>
+        <em class="prep-lightbox-count" id="prep-lightbox-count"></em>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Lightbox for the sample gallery: click opens, arrows / swipe move
+      // through the set, Esc / close button / backdrop returns to the page.
+      const lightbox = document.getElementById("prep-lightbox");
+      const stageImage = document.getElementById("prep-lightbox-image");
+      const captionLabel = document.getElementById("prep-lightbox-label");
+      const captionText = document.getElementById("prep-lightbox-text");
+      const counter = document.getElementById("prep-lightbox-count");
+      const figures = Array.from(document.querySelectorAll(".prep-hero-figure, .prep-figure"));
+
+      if (!lightbox || !stageImage || !figures.length) {
+        return;
+      }
+
+      // Wavy-circle backdrop for the viewer stage — the same look as the
+      // site background (shared gradient defs + .bubble-path styling),
+      // scaled down to live behind the sample being viewed.
+      const stage = lightbox.querySelector(".prep-lightbox-stage");
+      const wavesHost = document.createElement("div");
+      wavesHost.className = "prep-lightbox-waves";
+      wavesHost.setAttribute("aria-hidden", "true");
+      stage.insertBefore(wavesHost, stage.firstChild);
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const WAVES = [
+        { gradient: "wavyGradient1", r: 0.46, ox: 0.2, oy: 0.26, amp: 9, freq: 3, drift: 0.9 },
+        { gradient: "wavyGradient2", r: 0.36, ox: 0.8, oy: 0.22, amp: 12, freq: 4, drift: 1.25 },
+        { gradient: "wavyGradient3", r: 0.54, ox: 0.5, oy: 0.8, amp: 10, freq: 3, drift: 0.7 },
+        { gradient: "wavyGradient4", r: 0.38, ox: 0.14, oy: 0.82, amp: 8.5, freq: 5, drift: 1.05 }
+      ];
+      const WAVE_POINTS = 160;
+      let wavePaths = [];
+      let waveFrame = null;
+
+      function buildWaves() {
+        const width = stage.clientWidth;
+        const height = stage.clientHeight;
+        wavesHost.innerHTML = "";
+        wavePaths = [];
+        if (!width || !height) {
+          return;
+        }
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 " + width + " " + height);
+        WAVES.forEach(function (wave) {
+          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.classList.add("bubble-path");
+          path.setAttribute("stroke", "url(#" + wave.gradient + ")");
+          svg.appendChild(path);
+          wavePaths.push({ path: path, wave: wave, width: width, height: height });
+        });
+        wavesHost.appendChild(svg);
+      }
+
+      function drawWaves(time) {
+        wavePaths.forEach(function (entry, index) {
+          const wave = entry.wave;
+          const radius = Math.min(entry.width, entry.height) * wave.r;
+          const cx = entry.width * wave.ox + Math.sin(time * 0.22 * wave.drift + index) * 14;
+          const cy = entry.height * wave.oy + Math.cos(time * 0.18 * wave.drift + index * 1.7) * 12;
+          let d = "";
+          for (let i = 0; i <= WAVE_POINTS; i++) {
+            const angle = (Math.PI * 2 * i) / WAVE_POINTS;
+            const morph = Math.sin(time * 0.6 * wave.drift + angle * wave.freq + index) * wave.amp;
+            const rr = radius + morph;
+            const x = cx + rr * Math.cos(angle);
+            const y = cy + rr * Math.sin(angle);
+            d += (i === 0 ? "M" : "L") + x.toFixed(1) + "," + y.toFixed(1);
+          }
+          d += "Z";
+          entry.path.setAttribute("d", d);
+        });
+      }
+
+      function startWaves() {
+        buildWaves();
+        if (reducedMotion) {
+          drawWaves(0);
+          return;
+        }
+        function tick() {
+          drawWaves(performance.now() * 0.001);
+          waveFrame = window.requestAnimationFrame(tick);
+        }
+        tick();
+      }
+
+      function stopWaves() {
+        if (waveFrame !== null) {
+          window.cancelAnimationFrame(waveFrame);
+          waveFrame = null;
+        }
+      }
+
+      window.addEventListener("resize", function () {
+        if (lightbox.classList.contains("is-open")) {
+          buildWaves();
+          if (reducedMotion) {
+            drawWaves(0);
+          }
+        }
+      });
+
+      // The stage resizes to each sample's aspect ratio, so rebuild the
+      // waves whenever a newly loaded image changes the stage dimensions.
+      stageImage.addEventListener("load", function () {
+        if (lightbox.classList.contains("is-open")) {
+          buildWaves();
+          if (reducedMotion) {
+            drawWaves(0);
+          }
+        }
+      });
+
+      const slides = figures.map(function (figure) {
+        const link = figure.querySelector("a");
+        const image = figure.querySelector("img");
+        return {
+          src: link ? link.getAttribute("href") : image.getAttribute("src"),
+          alt: image ? image.getAttribute("alt") : "",
+          label: (figure.querySelector("figcaption span") || {}).textContent || "",
+          text: (figure.querySelector("figcaption p") || {}).textContent || ""
+        };
+      });
+
+      const closeButton = lightbox.querySelector(".prep-lightbox-close");
+      const prevButton = lightbox.querySelector(".prep-lightbox-prev");
+      const nextButton = lightbox.querySelector(".prep-lightbox-next");
+      let activeIndex = 0;
+      let lastTrigger = null;
+      let touchStartX = null;
+
+      function render() {
+        const slide = slides[activeIndex];
+        stageImage.src = slide.src;
+        stageImage.alt = slide.alt;
+        captionLabel.textContent = slide.label;
+        captionText.textContent = slide.text;
+        counter.textContent = (activeIndex + 1) + " / " + slides.length;
+      }
+
+      function openAt(index, trigger) {
+        activeIndex = index;
+        lastTrigger = trigger || null;
+        render();
+        lightbox.hidden = false;
+        lightbox.classList.add("is-open");
+        document.body.classList.add("prep-lightbox-locked");
+        startWaves();
+        closeButton.focus();
+      }
+
+      function close() {
+        stopWaves();
+        lightbox.classList.remove("is-open");
+        lightbox.hidden = true;
+        document.body.classList.remove("prep-lightbox-locked");
+        if (lastTrigger) {
+          lastTrigger.focus();
+        }
+      }
+
+      function step(delta) {
+        activeIndex = (activeIndex + delta + slides.length) % slides.length;
+        render();
+      }
+
+      figures.forEach(function (figure, index) {
+        const link = figure.querySelector("a");
+        if (!link) {
+          return;
+        }
+        link.addEventListener("click", function (event) {
+          event.preventDefault();
+          openAt(index, link);
+        });
+      });
+
+      closeButton.addEventListener("click", close);
+      prevButton.addEventListener("click", function () { step(-1); });
+      nextButton.addEventListener("click", function () { step(1); });
+
+      lightbox.addEventListener("click", function (event) {
+        if (event.target === lightbox) {
+          close();
+        }
+      });
+
+      lightbox.addEventListener("touchstart", function (event) {
+        touchStartX = event.changedTouches[0].clientX;
+      }, { passive: true });
+
+      lightbox.addEventListener("touchend", function (event) {
+        if (touchStartX === null) {
+          return;
+        }
+        const deltaX = event.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(deltaX) > 48) {
+          step(deltaX > 0 ? -1 : 1);
+        }
+      }, { passive: true });
+
+      document.addEventListener("keydown", function (event) {
+        if (!lightbox.classList.contains("is-open")) {
+          return;
+        }
+        if (event.key === "Escape") {
+          close();
+        } else if (event.key === "ArrowLeft") {
+          step(-1);
+        } else if (event.key === "ArrowRight") {
+          step(1);
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const modeKey = "goal3-display-mode";
+      const modeToggle = document.getElementById("project-mode-toggle");
+
+      function setProjectMode(mode) {
+        const nextMode = mode === "night" ? "night" : "day";
+        document.documentElement.dataset.mode = nextMode;
+
+        if (modeToggle) {
+          modeToggle.textContent = nextMode === "night" ? "Day Mode" : "Night Mode";
+          modeToggle.setAttribute("aria-pressed", nextMode === "night" ? "true" : "false");
+          modeToggle.classList.toggle("is-night", nextMode === "night");
+        }
+
+        try {
+          window.localStorage.setItem(modeKey, nextMode);
+        } catch (error) {
+          // Storage is optional. The page still switches modes in the current session.
+        }
+      }
+
+      if (modeToggle) {
+        modeToggle.addEventListener("click", function () {
+          setProjectMode(document.documentElement.dataset.mode === "night" ? "day" : "night");
+        });
+      }
+
+      document.documentElement.dataset.projectModeReady = "true";
+      setProjectMode(document.documentElement.dataset.mode);
+    })();
+  </script>
+  <script>
+    (function () {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+      }
+
+      const script = document.createElement("script");
+      script.src = "wavyLines.js?v=ziggys-layout-12";
+      script.defer = true;
+      document.body.appendChild(script);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Motivation Card Lab | Kyle Robinson</title>
+  <meta name="description" content="Kyle Robinson's idea bank: mind bubbles (mubbles) tracking ideas, channels, repos, and works in progress, sortable and always drifting.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kyledrobinson.com/motivation-cards-lab.html">
+  <meta property="og:site_name" content="Kyle Robinson">
+  <meta property="og:title" content="Motivation Card Lab | Kyle Robinson">
+  <meta property="og:description" content="An idea bank of mind bubbles: things being built, circled, or filed for later.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kyledrobinson.com/motivation-cards-lab.html">
+  <meta name="twitter:card" content="summary">
+  <script>
+    (function () {
+      try {
+        document.documentElement.dataset.mode = window.localStorage.getItem("goal3-display-mode") || "day";
+      } catch (error) {
+        document.documentElement.dataset.mode = "day";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="motivation-cards-lab.css">
+</head>
+<body class="motivation-lab-body">
+  <div id="motivation-bubbles" aria-hidden="true"></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="motivationGradient1" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#00ffe0" stop-opacity="0.72"></stop>
+        <stop offset="80%" stop-color="#008cff" stop-opacity="0.2"></stop>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"></stop>
+      </linearGradient>
+      <linearGradient id="motivationGradient2" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"></stop>
+        <stop offset="55%" stop-color="#a5c7ff" stop-opacity="0.42"></stop>
+        <stop offset="100%" stop-color="#00c3ff" stop-opacity="0.12"></stop>
+      </linearGradient>
+      <linearGradient id="motivationGradient3" x1="1" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.12"></stop>
+        <stop offset="70%" stop-color="#77e3f0" stop-opacity="0.62"></stop>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"></stop>
+      </linearGradient>
+      <linearGradient id="motivationGradient4" x1="1" y1="1" x2="0" y2="0">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.04"></stop>
+        <stop offset="55%" stop-color="#7bffcb" stop-opacity="0.76"></stop>
+        <stop offset="100%" stop-color="#00ffe0" stop-opacity="0"></stop>
+      </linearGradient>
+    </defs>
+  </svg>
+  <main class="motivation-shell">
+    <section class="motivation-intro-card" aria-label="Motivation lab intro">
+      <nav class="motivation-topbar">
+        <a href="index.html">Back to portfolio</a>
+        <a href="portfolio-goals.html">Project Plan</a>
+        <a href="view-project.html?filter=all">Open samples</a>
+      </nav>
+
+      <section class="motivation-hero">
+        <p class="motivation-kicker">Idea Bank / Mind Bubbles</p>
+        <h1>Mind Mapping and Bubbles</h1>
+        <p class="motivation-copy">
+          I should probably call them mubbles. This is the idea bank&mdash;every card is something
+          I'm building, circling, or filing for later, tagged with what to do about it.
+          Sort them, focus them, or just watch them drift.
+        </p>
+      </section>
+
+      <div class="motivation-controls" aria-label="Motion and sort controls">
+        <button class="motivation-control motivation-mode-toggle" id="motivation-mode-toggle" type="button" aria-pressed="false">
+          Night Mode
+        </button>
+        <button class="motivation-control motivation-motion-toggle" id="motivation-motion-toggle" type="button" aria-pressed="false">
+          Stop motion
+        </button>
+        <label class="motivation-sort-wrap" for="motivation-focus-select">
+          <span>Focus</span>
+          <select class="motivation-sort-select" id="motivation-focus-select">
+            <option value="all">All signals</option>
+            <option value="idea">Ideas</option>
+            <option value="channel">Channels</option>
+            <option value="repo">Starred repos</option>
+            <option value="concept">Concepts</option>
+            <option value="active">Working on</option>
+          </select>
+        </label>
+        <label class="motivation-sort-wrap" for="motivation-sort-select">
+          <span>Sort</span>
+          <select class="motivation-sort-select" id="motivation-sort-select">
+            <option value="signal">Signal order</option>
+            <option value="single-file">Single file</option>
+            <option value="quote">Title A-Z</option>
+            <option value="tone">Detail A-Z</option>
+            <option value="type">Type A-Z</option>
+            <option value="shuffle">Shuffle</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="motivation-scene" id="motivation-scene" aria-label="Floating motivation cards"></section>
+  </main>
+
+  <script src="motivation-cards-lab.js"></script>
+</body>
+</html>

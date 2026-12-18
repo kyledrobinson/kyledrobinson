@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="day">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kyle Robinson — The Work (Run Sheet)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3efe6;--paper-2:#ece6d8;--card:#fbf9f3;
+    --ink:#16140f;--ink-soft:#5a554a;--line:#c9c1ae;
+    --cyan:#00a7e1;--magenta:#e6007e;--yellow:#ffd400;--key:#16140f;
+    --serif:"Fraunces",Georgia,serif;--mono:"Space Mono",ui-monospace,monospace;--max:1180px;
+  }
+  :root[data-mode="night"]{
+    --paper:#14130f;--paper-2:#1c1a15;--card:#211e18;
+    --ink:#f4efe2;--ink-soft:#a9a290;--line:#3a362c;
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html,body{margin:0;}
+  body{min-height:100vh;background:var(--paper);color:var(--ink);font-family:var(--serif);
+    -webkit-font-smoothing:antialiased;padding:clamp(14px,2.4vw,30px);}
+
+  .proof{position:relative;width:min(var(--max),100%);margin:0 auto;border:1px solid var(--line);
+    background:var(--paper);padding:clamp(22px,3.4vw,46px);}
+  .crop{position:absolute;width:26px;height:26px;pointer-events:none;}
+  .crop::before,.crop::after{content:"";position:absolute;background:var(--ink);}
+  .crop::before{width:100%;height:1.5px;}.crop::after{height:100%;width:1.5px;}
+  .crop.tl{top:-13px;left:-13px;}.crop.tr{top:-13px;right:-13px;}.crop.tr::before{right:0;}.crop.tr::after{right:0;}
+  .crop.bl{bottom:-13px;left:-13px;}.crop.bl::before{bottom:0;}
+  .crop.br{bottom:-13px;right:-13px;}.crop.br::before{bottom:0;right:0;}.crop.br::after{right:0;}
+
+  .runline{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;
+    font-family:var(--mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-soft);
+    border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:clamp(20px,2.6vw,30px);}
+  .runline b{color:var(--ink);font-weight:700;}
+  .runline .reg{display:inline-flex;align-items:center;gap:7px;}
+
+  .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;}
+  .head h1{margin:0;font-family:var(--serif);font-weight:900;letter-spacing:-0.02em;line-height:0.95;
+    font-size:clamp(2.2rem,4.6vw,3.4rem);}
+  .head .sub{font-family:var(--mono);font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-soft);}
+
+  .filters{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 clamp(22px,2.8vw,32px);
+    border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:16px 0;}
+  .filter{font-family:var(--mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;
+    background:transparent;border:1px solid var(--line);color:var(--ink-soft);padding:8px 13px;
+    transition:transform .12s ease,background .12s ease,color .12s ease,border-color .12s ease;}
+  .filter:hover{transform:translateY(-1px);color:var(--ink);border-color:var(--ink);}
+  .filter[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+
+  .sheet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:clamp(16px,2vw,24px);}
+
+  .pcard{position:relative;background:var(--card);border:1px solid var(--line);padding:22px 22px 20px;
+    display:flex;flex-direction:column;min-height:230px;container-type:inline-size;
+    transition:transform .14s ease,box-shadow .14s ease;}
+  .pcard:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink);}
+  .pcard .scrop{position:absolute;width:12px;height:12px;color:var(--ink-soft);}
+  .pcard .scrop::before,.pcard .scrop::after{content:"";position:absolute;background:currentColor;}
+  .pcard .scrop::before{width:100%;height:1px;top:50%;}.pcard .scrop::after{height:100%;width:1px;left:50%;}
+  .pcard .scrop.a{top:6px;left:6px;}.pcard .scrop.b{top:6px;right:6px;}
+
+  .pcard .job{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:14px;}
+  .pcard .job .kick{color:var(--magenta);}
+  .pcard h3{margin:0;font-family:var(--serif);font-weight:900;letter-spacing:-0.01em;line-height:1.02;
+    font-size:clamp(1.15rem,5cqw,1.6rem);overflow-wrap:anywhere;}
+  .pcard h3 a{color:inherit;text-decoration:none;}
+  .pcard h3 a:hover{color:var(--cyan);}
+  .pcard p{margin:11px 0 0;font-family:var(--serif);font-weight:400;font-size:0.94rem;line-height:1.5;color:var(--ink-soft);}
+
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;}
+  .badges span{font-family:var(--mono);font-size:10px;letter-spacing:0.06em;text-transform:uppercase;
+    color:var(--ink);border:1px solid var(--line);padding:4px 7px;}
+
+  .pfoot{display:flex;align-items:center;gap:16px;margin-top:auto;padding-top:16px;}
+  .pfoot a{font-family:var(--mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;
+    text-decoration:none;color:var(--ink);border-bottom:1.5px solid var(--magenta);padding-bottom:2px;}
+  .pfoot a.live{color:var(--cyan);border-color:var(--cyan);}
+  .pfoot a:hover{opacity:0.7;}
+  .edge{position:absolute;left:0;top:0;bottom:0;width:5px;display:grid;grid-template-rows:repeat(4,1fr);}
+  .edge i:nth-child(1){background:var(--cyan);}.edge i:nth-child(2){background:var(--magenta);}
+  .edge i:nth-child(3){background:var(--yellow);}.edge i:nth-child(4){background:var(--key);}
+  :root[data-mode="night"] .edge i:nth-child(4){background:#e9e3d4;}
+
+  .mode{position:fixed;top:18px;right:20px;font-family:var(--mono);font-size:11px;letter-spacing:0.12em;
+    text-transform:uppercase;background:var(--paper);border:1px solid var(--line);color:var(--ink-soft);
+    padding:7px 11px;cursor:pointer;z-index:9;}
+</style>
+</head>
+<body>
+  <button class="mode" id="mode" aria-label="Toggle day and night">Lights</button>
+  <div class="proof">
+    <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+
+    <div class="runline">
+      <span class="reg">
+        <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 1v22M1 12h22" stroke="currentColor" stroke-width="1.4"/></svg>
+        Run sheet
+      </span>
+      <span><b>11</b> projects · 2011&ndash;2026 · screens&nbsp;+&nbsp;paper</span>
+      <span><b>Kyle&nbsp;D.&nbsp;Robinson</b> — Toronto</span>
+    </div>
+
+    <div class="head">
+      <h1>The work</h1>
+      <span class="sub">Filter by press &amp; discipline</span>
+    </div>
+
+    <div class="filters" id="filters">
+      <button class="filter" data-f="all" aria-pressed="true">All</button>
+      <button class="filter" data-f="design" aria-pressed="false">Design</button>
+      <button class="filter" data-f="dev" aria-pressed="false">Development</button>
+      <button class="filter" data-f="print" aria-pressed="false">Print</button>
+      <button class="filter" data-f="3d" aria-pressed="false">3D</button>
+      <button class="filter" data-f="ai" aria-pressed="false">AI</button>
+      <button class="filter" data-f="photo" aria-pressed="false">Photography</button>
+    </div>
+
+    <div class="sheet-grid" id="grid"></div>
+  </div>
+
+  <script>
+    const projects=[
+      {n:"PL-01",kick:"Featured",title:"Unclaimed Remains Brochure",slug:"unclaimed-remains-brochure",
+        desc:"A sensitive public-facing brochure built on sequence, restraint, and clarity.",
+        badges:["Print","InDesign","Layout","Info design"],cats:["print","design"]},
+      {n:"PL-02",kick:"Identity",title:"BloorStreetDartLeague.Com",slug:"bloor-street-dart-league",live:"https://bloorstreetdartleague.com/",liveLabel:"Visit",
+        desc:"A neighbourhood sports identity with poster energy, a bold mark, and a real web app behind it.",
+        badges:["Identity","Web design","HTML/CSS/JS","PostgreSQL"],cats:["design","dev"]},
+      {n:"PL-03",kick:"Reach",title:"Google Reviews",slug:"google-reviews",
+        desc:"A proof-of-impact story: 50M+ photo views, review signals, and Maps visibility.",
+        badges:["50M+ views","Photography","Reviews"],cats:["photo","design"]},
+      {n:"PL-04",kick:"AI-assisted logo",title:"Ziggy's Mobile Rotor Turning Service",slug:"ziggys-rotor-logo",
+        desc:"Brand refinement using AI-supported ideation to simplify the mark for vehicle graphics and signage.",
+        badges:["Branding","Vector","Illustrator","AI"],cats:["design","ai"]},
+      {n:"PL-05",kick:"Interface case study",title:"Employee Payroll Calendar System",slug:"employee-payroll-calendar",live:"employee-payroll-calendar.html",liveLabel:"Live demo",
+        desc:"A compact scheduling interface: employee selection, payroll marking, data tools, export-ready planning.",
+        badges:["HTML/CSS/JS","Responsive","Prototype"],cats:["dev"]},
+      {n:"PL-06",kick:"Process",title:"Motion Studies",slug:"motion-studies",
+        desc:"Interaction experiments focused on atmosphere, pacing, hover states, and restraint.",
+        badges:["Remotion","Motion","AI"],cats:["ai","dev"]},
+      {n:"PL-07",kick:"Lab",title:"Material Experiments",slug:"material-experiments",
+        desc:"Texture, lighting, and 3D-inspired interface fragments that inform future directions.",
+        badges:["3D","Blender","Back-end","AI"],cats:["3d","ai","dev"]},
+      {n:"PL-08",kick:"Branding",title:"DubStubs.com",slug:"dubstubs",live:"https://dubstubs.com/",liveLabel:"Visit",
+        desc:"Brand and site direction for a playful memory-making project, identity through event touchpoints.",
+        badges:["Branding","Web design","Identity"],cats:["design","dev"]},
+      {n:"PL-09",kick:"AI workflows",title:"Image Tagger Application",slug:"image-tagger-application",
+        desc:"A tagging tool for organising image references with cleaner metadata and AI-supported discovery.",
+        badges:["AI","Metadata","Multi-media"],cats:["ai","dev"]},
+      {n:"PL-10",kick:"3D exploration",title:"Knurled Grip Cylinder",slug:"knurled-grip-cylinder",live:"knurled-grip-cylinder.html",liveLabel:"Live demo",
+        desc:"An interactive parametric playground: taper, grip ridges, material tone, copyable OpenSCAD output.",
+        badges:["Three.js","OpenSCAD","3D","JS"],cats:["3d","dev"]},
+      {n:"PL-11",kick:"Mind mapping",title:"SuborDie",slug:"subordie",
+        desc:"The only prescription is more subscription: mapping interest flows into vector databases.",
+        badges:["AI","Vector DB","Mind mapping"],cats:["ai","dev"]}
+    ];
+
+    const grid=document.getElementById("grid");
+    function card(p){
+      const live=p.live?`<a class="live" href="${p.live}" target="_blank" rel="noopener">${p.liveLabel} ↗</a>`:"";
+      return `<article class="pcard" data-cats="${p.cats.join(' ')}">
+        <span class="edge"><i></i><i></i><i></i><i></i></span>
+        <span class="scrop a"></span><span class="scrop b"></span>
+        <div class="job"><span class="kick">${p.kick}</span><span>${p.n}</span></div>
+        <h3><a href="view-project.html?project=${p.slug}">${p.title}</a></h3>
+        <p>${p.desc}</p>
+        <div class="badges">${p.badges.map(b=>`<span>${b}</span>`).join("")}</div>
+        <div class="pfoot"><a href="view-project.html?project=${p.slug}">View project →</a>${live}</div>
+      </article>`;
+    }
+    grid.innerHTML=projects.map(card).join("");
+
+    const filters=document.getElementById("filters");
+    filters.addEventListener("click",e=>{
+      const btn=e.target.closest(".filter");if(!btn)return;
+      [...filters.children].forEach(b=>b.setAttribute("aria-pressed",b===btn?"true":"false"));
+      const f=btn.dataset.f;
+      document.querySelectorAll(".pcard").forEach(c=>{
+        c.style.display=(f==="all"||c.dataset.cats.split(" ").includes(f))?"":"none";
+      });
+    });
+
+    const root=document.documentElement,m=document.getElementById("mode");
+    m.addEventListener("click",()=>{root.dataset.mode=root.dataset.mode==="night"?"day":"night";
+      m.textContent=root.dataset.mode==="night"?"Day":"Lights";});
+  </script>
+</body>
+</html>

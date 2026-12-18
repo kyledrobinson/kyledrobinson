@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Launch Plan | kyledrobinson.com</title>
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    :root {
+      --bg: #f7fbff;
+      --line: rgba(37, 104, 176, 0.18);
+      --text: #102235;
+      --muted: #51677f;
+      --blue: #1677cf;
+      --green: #1bbf9a;
+      --yellow: #b97706;
+      --serif: "Baskerville Old Face", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 32px 16px 64px;
+      background: linear-gradient(135deg, #ffffff 0%, #f8fcff 38%, #e3f2ff 100%);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+    }
+
+    main { max-width: 860px; margin: 0 auto; }
+
+    h1, h2 {
+      font-family: var(--serif);
+      line-height: 1.1;
+      overflow-wrap: break-word;
+    }
+
+    h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 0 0 6px; }
+    h2 { font-size: clamp(1.4rem, 4vw, 1.9rem); margin: 0 0 14px; }
+
+    .kicker {
+      color: var(--green);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin: 0 0 10px;
+    }
+
+    .note { color: var(--muted); margin: 0 0 28px; }
+
+    section {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: clamp(20px, 4vw, 34px);
+      margin-bottom: 20px;
+      box-shadow: 0 18px 48px rgba(37, 89, 143, 0.08);
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+    th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+    code { background: rgba(22, 119, 207, 0.08); border-radius: 6px; padding: 1px 6px; font-size: 0.88em; }
+
+    .tag { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+    .tag.required { color: var(--blue); background: rgba(22, 119, 207, 0.1); }
+    .tag.asset { color: var(--green); background: rgba(27, 191, 154, 0.12); }
+    .tag.skip { color: var(--yellow); background: rgba(185, 119, 6, 0.1); }
+
+    ol li, ul li { margin-bottom: 10px; }
+    .done { color: var(--green); font-weight: 700; }
+    .todo { color: var(--yellow); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="kicker">Internal / Not linked from the site</p>
+    <h1>Launch Plan &mdash; kyledrobinson.com</h1>
+    <p class="note">Upload checklist for Namecheap hosting, SEO status, and the planning-ahead list. Updated June 12, 2026.</p>
+
+    <section>
+      <h2>1. Files to upload (everything goes in the web root, e.g. <code>public_html/</code>)</h2>
+      <table>
+        <thead><tr><th>File</th><th>Role</th><th></th></tr></thead>
+        <tbody>
+          <tr><td><code>index.html</code></td><td>Homepage</td><td><span class="tag required">Required</span></td></tr>
+          <tr><td><code>styles.css</code></td><td>Shared styles (homepage + mubbles)</td><td><span class="tag required">Required</span></td></tr>
+          <tr><td><code>wavyLines.js</code></td><td>Animated bubble background</td><td><span class="tag required">Required</span></td></tr>
+          <tr><td><code>ZiggysRotorLogo.html</code> + <code>ZiggysRotorLogo.css</code></td><td>Ziggy's case study (CSS also shared by calendar page)</td><td><span class="tag required">Required</span></td></tr>
+          <tr><td><code>EmployeePayrollCalendar.html</code> + <code>EmployeePayrollCalendar.css</code></td><td>Calendar case study</td><td><span class="tag required">Required</span></td></tr>
+          <tr><td><code>employee-payroll-calendar.html</code></td><td>Live calendar app (embedded by the case study)</td><td><span class="tag required">Required</span></td></tr>
+          <tr><td><code>knurled-grip-cylinder.html</code> / <code>.css</code> / <code>.js</code></td><td>3D playground page</td><td><span class="tag required">Required</span></td></tr>
+          <tr><td><code>motivation-cards-lab.html</code> / <code>.css</code> / <code>.js</code></td><td>Mubble idea bank</td><td><span class="tag required">Required</span></td></tr>
+          <tr><td><code>view-project.html</code> / <code>view-project.css</code> / <code>view-project.js</code></td><td>Generic project template</td><td><span class="tag required">Required</span></td></tr>
+          <tr><td><code>portfolio-data-config.js</code></td><td>Data endpoint for view-project</td><td><span class="tag required">Required</span></td></tr>
+          <tr><td><code>portfolio-goals.html</code></td><td>Roadmap (noindexed)</td><td><span class="tag required">Required</span></td></tr>
+          <tr><td><code>assets/vendor/three-r128.min.js</code> + <code>assets/vendor/OrbitControls-r128.js</code></td><td>3D libraries for the knurl playground</td><td><span class="tag asset">Asset</span></td></tr>
+          <tr><td><code>assets/ziggys/</code> (all 5 files)</td><td>Ziggy's images + SVG logo</td><td><span class="tag asset">Asset</span></td></tr>
+          <tr><td><code>robots.txt</code> + <code>sitemap.xml</code></td><td>Crawler instructions + page list</td><td><span class="tag required">Required</span></td></tr>
+          <tr><td><code>social-preview.png</code></td><td>Social share image &mdash; referenced by index.html but <strong>does not exist yet</strong></td><td><span class="tag skip">Missing</span></td></tr>
+          <tr><td><code>index_BU.html</code>, <code>hero-concept-proof.html</code>, <code>work-concept-proof.html</code>, <code>launch-plan.html</code>, <code>*.md</code></td><td>Backups, experiments, and planning &mdash; keep local</td><td><span class="tag skip">Don't upload</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>2. Namecheap steps</h2>
+      <ol>
+        <li>cPanel &rarr; File Manager &rarr; <code>public_html/</code> (or connect by FTP/SFTP with the credentials from your hosting welcome email).</li>
+        <li>Upload all required files and the <code>assets/</code> folder, preserving the folder structure exactly &mdash; paths and filenames are case-sensitive on the server (<code>ZiggysRotorLogo.html</code> &ne; <code>ziggysrotorlogo.html</code>).</li>
+        <li>Confirm <code>index.html</code> sits directly in <code>public_html/</code> so the domain root serves the homepage.</li>
+        <li>Enable HTTPS: cPanel &rarr; SSL/TLS Status &rarr; run AutoSSL for kyledrobinson.com, then turn on "Force HTTPS Redirect" in Domains.</li>
+        <li>Test every page live, including the calendar iframes and the 3D playground (Three.js loads locally, so no CDN worries).</li>
+        <li>Google Search Console: add the domain property, verify by DNS TXT record (added in Namecheap's Advanced DNS panel), then submit <code>https://kyledrobinson.com/sitemap.xml</code>.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>3. SEO status</h2>
+      <ul>
+        <li><span class="done">Done:</span> meta descriptions, canonicals, and Open Graph tags on every public page; JSON-LD Person schema on the homepage; robots.txt pointing at the sitemap; sitemap refreshed June 12, 2026.</li>
+        <li><span class="done">Done:</span> <code>portfolio-goals.html</code> and the raw calendar app are noindexed, so search results point to the homepage and case studies instead.</li>
+        <li><span class="todo">To do:</span> create <code>social-preview.png</code> (1200&times;630) &mdash; the homepage already references it for X/Facebook link previews.</li>
+        <li><span class="todo">To do:</span> add per-page social preview images for the case studies (optional, nice for sharing).</li>
+        <li><span class="todo">To do:</span> after launch, request indexing in Search Console and check mobile usability reports.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Planning ahead</h2>
+      <ul>
+        <li>Rewrite the <code>view-project.html</code> template copy so DubStubs and the dart league land on real stories instead of scaffolding (need a few sentences from Kyle about DubStubs).</li>
+        <li>Backlog cards to fill in: Unclaimed Remains Brochure, Google Reviews, Motion Studies, Material Experiments, Image Tagger, SuborDie.</li>
+        <li>Run the responsive-text safety pass (min-width 0 + overflow-wrap) on the secondary pages' stylesheets.</li>
+        <li>Decide whether "Project Plan" stays in public navigation or becomes a private bookmark.</li>
+        <li>Better each day: one small copy or polish improvement per session.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

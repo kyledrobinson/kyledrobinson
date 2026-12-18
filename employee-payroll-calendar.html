@@ -1,0 +1,1624 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Employee Payroll Calendar System</title>
+<meta name="description" content="Live employee tracking calendar: mark sick days, off days, and vacations across any year, with import/export and locally cached data." />
+<meta name="robots" content="noindex, follow" />
+<link rel="canonical" href="https://kyledrobinson.com/EmployeePayrollCalendar.html" />
+<style>
+  /* =========================================================
+     THEME TOKENS — preserved verbatim from calendar_emp_digital.html
+     Do not retune colors here without intent.
+     ========================================================= */
+  :root{
+    --accent:#1aa5ef;
+    --accent-dark:#1484bf;
+    --ink:#2b2b2b;
+    --muted:#7a7a7a;
+    --line:#d9dde2;
+    --panel:#f6f8fa;
+    --card:#ffffff;
+    --field:#ffffff;
+    --header:#54565b;
+    --weekday-text:#54565b;
+    --weekend-text:var(--accent-dark);
+    --bg:#ffffff;
+    --selected:#ffd700;
+    --hover:#e8f4fd;
+    --success:#51cf66;
+    --danger:#ff6b6b;
+    --export:#6c5ce7;
+  }
+  :root{ --weekdayH:28px; --monthHeadH:42px; --rowH:40px; --boxH:34px; --gapV:8px; --mastH: calc(var(--boxH)*4 + var(--gapV)*3); }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+
+  body{ margin:0; background:var(--bg); color:var(--ink); font:14px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+  .page{ max-width:1280px; margin-inline:auto; padding:14px 24px 40px; }
+
+  /* =========================================================
+     TOOLBAR  (Row 1) — sticky, replaces .theme + .employee-manager
+     Everything action-oriented lives here.
+     ========================================================= */
+  .toolbar{
+    position: sticky; top: 0; z-index: 50;
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) auto auto auto;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    backdrop-filter: saturate(140%) blur(6px);
+  }
+
+  /* Search field */
+  .tb-search{ position: relative; min-width: 0; }
+  .tb-search input{
+    width:100%; height:32px; padding:0 12px 0 32px;
+    border:1px solid var(--line); border-radius:8px;
+    background:var(--field); color:var(--ink); font-size:13px;
+  }
+  .tb-search input:focus{ outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(26,165,239,.12); }
+  .tb-search::before{
+    content:"🔍"; position:absolute; left:10px; top:50%;
+    transform:translateY(-50%); opacity:.55; font-size:13px;
+  }
+
+  /* Dropdown shared by search + View list */
+  .employee-dropdown{
+    position:absolute; top:calc(100% + 4px); left:0; right:0;
+    background:var(--card); border:1px solid var(--line); border-radius:8px;
+    box-shadow:0 8px 24px rgba(0,0,0,.12);
+    max-height:320px; overflow-y:auto; z-index:1000; display:none;
+  }
+  .employee-dropdown.active{ display:block; }
+  .employee-item{
+    padding:10px 12px; cursor:pointer;
+    border-bottom:1px solid var(--line); transition:background .2s;
+  }
+  .employee-item:last-child{ border-bottom:0; }
+  .employee-item:hover{ background:var(--hover); }
+  .employee-item-name{ font-weight:600; margin-bottom:2px; }
+  .employee-item-details{ font-size:12px; opacity:.8; margin-bottom:2px; }
+  .employee-item-actions{ display:flex; gap:8px; margin-top:6px; }
+  .employee-item-btn{
+    padding:4px 10px; font-size:11px; border-radius:4px;
+    border:1px solid var(--line); background:var(--card); color:var(--ink);
+    cursor:pointer; transition:all .2s;
+  }
+  .employee-item-btn:hover{ background:var(--accent); color:#fff; border-color:var(--accent); }
+  .employee-item-btn.delete{ border-color:var(--danger); color:var(--danger); }
+  .employee-item-btn.delete:hover{ background:var(--danger); color:#fff; border-color:var(--danger); }
+
+  /* Current-employee chip — light blue-grey when empty, accent when selected */
+  .chip{
+    display:inline-flex; align-items:center; gap:6px;
+    height:32px; padding:0 12px;
+    background:var(--accent); color:#fff;
+    border-radius:9999px;
+    font-size:12px; font-weight:600; white-space:nowrap;
+    max-width: 200px; overflow:hidden; text-overflow:ellipsis;
+    transition: background .2s, color .2s;
+  }
+  .chip.empty{
+    background: rgba(26,165,239,.08);
+    color: var(--muted);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .chip::before{ content:"👤"; font-size:13px; }
+
+  /* =========================================================
+     BUTTONS — harmonised blue / grey palette
+       .btn           = default outlined accent (List, Data menu)
+       .btn.primary   = filled accent blue (Save Employee, + New)
+       .btn.subtle    = neutral grey (Delete, Clear Marks)
+       .btn.icon      = square icon-only variant
+     ========================================================= */
+  .btn{
+    height:32px; padding:0 12px; border-radius:8px;
+    border:1px solid var(--line); background:var(--card); color:var(--accent);
+    font-size:12px; font-weight:600; cursor:pointer;
+    transition:all .2s; white-space:nowrap;
+    display:inline-flex; align-items:center; gap:6px;
+  }
+  .btn:hover{
+    background: rgba(26,165,239,.08);
+    border-color: var(--accent);
+    color: var(--accent-dark);
+  }
+  .btn.primary{
+    background: var(--accent); color:#fff; border-color: var(--accent);
+  }
+  .btn.primary:hover{
+    background: var(--accent-dark); border-color: var(--accent-dark); color:#fff;
+  }
+  .btn.subtle{
+    color: var(--muted);
+    background: var(--card);
+    border-color: var(--line);
+  }
+  .btn.subtle:hover{
+    background: var(--panel);
+    color: var(--ink);
+    border-color: var(--muted);
+  }
+  .btn.icon{ width:32px; padding:0; justify-content:center; }
+
+  /* Action cluster */
+  .tb-actions{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+
+  /* Export dropdown using <details> — CSS only */
+  .export-menu{ position:relative; }
+  .export-menu summary{
+    list-style:none; cursor:pointer; user-select:none;
+  }
+  .export-menu summary::-webkit-details-marker{ display:none; }
+  .export-menu summary::after{
+    content:"▾"; font-size:10px; margin-left:2px; opacity:.9;
+  }
+  .export-menu[open] .menu{ display:block; }
+  .export-menu .menu{
+    display:none; position:absolute; top:calc(100% + 4px); right:0;
+    min-width:200px;
+    background:var(--card); border:1px solid var(--line); border-radius:8px;
+    box-shadow:0 8px 24px rgba(0,0,0,.14);
+    overflow:hidden; z-index:200;
+  }
+  .export-menu .menu button{
+    display:block; width:100%; text-align:left;
+    padding:10px 12px; background:transparent; border:0;
+    font-size:13px; color:var(--ink); cursor:pointer;
+  }
+  .export-menu .menu button + button{ border-top:1px solid var(--line); }
+  .export-menu .menu button:hover{ background:var(--hover); color:var(--accent); }
+
+  /* Toolbar utility cluster — groups position picker + dark-mode toggle */
+  .tb-utils{ display:inline-flex; align-items:center; gap:8px; }
+
+  /* Position picker — segmented control, CSS-only via radio buttons */
+  .pos-picker{
+    display:inline-flex;
+    border:1px solid var(--line);
+    border-radius:8px;
+    overflow:hidden;
+    background: var(--card);
+  }
+  .pos-picker label{
+    position:relative;
+    display:inline-grid; place-items:center;
+    width:28px; height:28px;
+    cursor:pointer;
+    color: var(--muted);
+    font-size:12px;
+    transition: all .2s;
+    user-select: none;
+  }
+  .pos-picker label + label{ border-left:1px solid var(--line); }
+  .pos-picker label:hover{ background: rgba(26,165,239,.08); color: var(--accent); }
+  .pos-picker input{ position:absolute; opacity:0; pointer-events:none; }
+  .pos-picker label:has(input:checked){
+    background: var(--accent);
+    color: #fff;
+  }
+
+  /* Dark-mode toggle (kept compact) */
+  .tb-theme{ display:inline-flex; align-items:center; }
+  .tb-theme input{ position:absolute; opacity:0; pointer-events:none; }
+  .tb-theme .switch{
+    position:relative; display:inline-block; width:42px; height:24px;
+    cursor:pointer;
+  }
+  .tb-theme .switch::before{
+    content:""; position:absolute; inset:0;
+    border-radius:9999px; background:var(--panel);
+    border:1px solid var(--line);
+  }
+  .tb-theme .switch::after{
+    content:""; position:absolute; left:2px; top:50%; transform:translateY(-50%);
+    width:18px; height:18px; border-radius:50%;
+    background:var(--accent); transition:left .18s ease;
+  }
+  .tb-theme input:checked + .switch::before{ background:rgba(26,165,239,.18); border-color:var(--accent); }
+  .tb-theme input:checked + .switch::after{ left:22px; }
+
+  /* =========================================================
+     TOP-PANEL  — wraps toolbar + subbar + masthead.
+     In top mode it's transparent (no layout impact).
+     In left/right mode it becomes a sticky vertical sidebar
+     and the page becomes a 2-column grid (sidebar | months).
+     ========================================================= */
+  .top-panel{ display: contents; }
+
+  /* SIDE MODES — shared rules */
+  html:has(input[name="tbPos"][value="left"]:checked) .page,
+  html:has(input[name="tbPos"][value="right"]:checked) .page{
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 18px;
+    align-items: start;
+    max-width: 1440px;
+  }
+  html:has(input[name="tbPos"][value="right"]:checked) .page{
+    grid-template-columns: 1fr 320px;
+  }
+
+  html:has(input[name="tbPos"][value="left"]:checked) .top-panel,
+  html:has(input[name="tbPos"][value="right"]:checked) .top-panel{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: sticky;
+    top: 14px;
+    max-height: calc(100vh - 28px);
+    overflow-y: auto;
+    padding-right: 4px;
+    /* subtle scrollbar treatment */
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+  html:has(input[name="tbPos"][value="right"]:checked) .top-panel{ grid-column: 2; grid-row: 1; }
+  html:has(input[name="tbPos"][value="right"]:checked) .months{ grid-column: 1; grid-row: 1; }
+
+  /* Inside the sidebar: toolbar/subbar/masthead are no longer wide bars */
+  html:has(input[name="tbPos"][value="left"]:checked) .toolbar,
+  html:has(input[name="tbPos"][value="right"]:checked) .toolbar{
+    position: static;
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+    margin-bottom: 0;
+    padding: 10px;
+    gap: 8px;
+  }
+  html:has(input[name="tbPos"][value="left"]:checked) .tb-search,
+  html:has(input[name="tbPos"][value="right"]:checked) .tb-search{
+    width: 100%;
+  }
+  html:has(input[name="tbPos"][value="left"]:checked) .chip,
+  html:has(input[name="tbPos"][value="right"]:checked) .chip{
+    width: 100%; max-width: none;
+    justify-content: center;
+  }
+  html:has(input[name="tbPos"][value="left"]:checked) .tb-actions,
+  html:has(input[name="tbPos"][value="right"]:checked) .tb-actions{
+    flex-direction: row; flex-wrap: wrap; gap: 6px;
+  }
+  html:has(input[name="tbPos"][value="left"]:checked) .tb-actions .btn,
+  html:has(input[name="tbPos"][value="right"]:checked) .tb-actions .btn{
+    flex: 1 1 auto;
+  }
+  html:has(input[name="tbPos"][value="left"]:checked) .tb-actions .btn.icon,
+  html:has(input[name="tbPos"][value="right"]:checked) .tb-actions .btn.icon{
+    flex: 0 0 32px;
+  }
+  html:has(input[name="tbPos"][value="left"]:checked) .tb-utils,
+  html:has(input[name="tbPos"][value="right"]:checked) .tb-utils{
+    width: 100%; justify-content: space-between;
+  }
+
+  /* Sub-bar inside sidebar: stack vertically */
+  html:has(input[name="tbPos"][value="left"]:checked) .subbar,
+  html:has(input[name="tbPos"][value="right"]:checked) .subbar{
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 0;
+    padding: 10px;
+  }
+  html:has(input[name="tbPos"][value="left"]:checked) .year-nav,
+  html:has(input[name="tbPos"][value="right"]:checked) .year-nav{
+    flex-wrap: wrap; justify-content: center;
+  }
+  html:has(input[name="tbPos"][value="left"]:checked) .hint,
+  html:has(input[name="tbPos"][value="right"]:checked) .hint{
+    white-space: normal; text-align: center; line-height: 1.4;
+  }
+  html:has(input[name="tbPos"][value="left"]:checked) .active-code,
+  html:has(input[name="tbPos"][value="right"]:checked) .active-code{
+    justify-self: stretch; justify-content: center; width: 100%;
+  }
+
+  /* Masthead inside sidebar: stack brand / codes / filemeta */
+  html:has(input[name="tbPos"][value="left"]:checked) .masthead,
+  html:has(input[name="tbPos"][value="right"]:checked) .masthead{
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 0;
+  }
+  html:has(input[name="tbPos"][value="left"]:checked) .brand,
+  html:has(input[name="tbPos"][value="right"]:checked) .brand{
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 12px;
+  }
+  html:has(input[name="tbPos"][value="left"]:checked) .brand .bubble,
+  html:has(input[name="tbPos"][value="right"]:checked) .brand .bubble{
+    width: 40px; height: 40px; font-size: 16px;
+  }
+  html:has(input[name="tbPos"][value="left"]:checked) .brand h1,
+  html:has(input[name="tbPos"][value="right"]:checked) .brand h1{
+    margin: 0; font-size: 14px; text-align: left;
+  }
+  html:has(input[name="tbPos"][value="left"]:checked) .brand .sub,
+  html:has(input[name="tbPos"][value="right"]:checked) .brand .sub{
+    margin: 0; text-align: left;
+  }
+  html:has(input[name="tbPos"][value="left"]:checked) .codes,
+  html:has(input[name="tbPos"][value="right"]:checked) .codes{
+    grid-template-columns: 1fr; gap: 8px;
+  }
+  html:has(input[name="tbPos"][value="left"]:checked) .filemeta,
+  html:has(input[name="tbPos"][value="right"]:checked) .filemeta{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  html:has(input[name="tbPos"][value="left"]:checked) .filemeta .row,
+  html:has(input[name="tbPos"][value="right"]:checked) .filemeta .row{
+    grid-template-columns: 56px 1fr;
+  }
+
+  /* Months grid takes the rest, leaving the sidebar's reserved column free */
+  html:has(input[name="tbPos"][value="left"]:checked) .months,
+  html:has(input[name="tbPos"][value="right"]:checked) .months{
+    margin-top: 0;
+  }
+
+  /* Narrow screens — bail out of side mode so the page stays usable */
+  @media (max-width: 900px){
+    html:has(input[name="tbPos"][value="left"]:checked) .page,
+    html:has(input[name="tbPos"][value="right"]:checked) .page{
+      display: block;
+      max-width: 1280px;
+    }
+    html:has(input[name="tbPos"][value="left"]:checked) .top-panel,
+    html:has(input[name="tbPos"][value="right"]:checked) .top-panel{
+      display: contents;
+      position: static;
+      max-height: none;
+      overflow: visible;
+    }
+    html:has(input[name="tbPos"][value="left"]:checked) .toolbar,
+    html:has(input[name="tbPos"][value="right"]:checked) .toolbar{
+      position: sticky; top: 0;
+    }
+  }
+
+  /* =========================================================
+     SUB-BAR  (Row 2) — year nav + active code + hint
+     ========================================================= */
+  .subbar{
+    display:grid;
+    grid-template-columns: auto 1fr auto;
+    align-items:center; gap:12px;
+    padding:8px 12px;
+    margin-bottom:12px;
+    background:var(--panel); border:1px solid var(--line); border-radius:10px;
+  }
+  .year-nav{ display:inline-flex; align-items:center; gap:8px; }
+  .year-nav button{
+    width:30px; height:30px; border-radius:8px;
+    border:1px solid var(--line); background:var(--card); color:var(--accent);
+    font-size:16px; cursor:pointer; display:grid; place-items:center;
+    transition:all .2s;
+  }
+  .year-nav button:hover{ background:var(--accent); color:#fff; border-color:var(--accent); }
+  .year-nav button:active{ transform:scale(.95); }
+  .year-nav .year-display{
+    font-size:18px; font-weight:700; color:var(--accent);
+    min-width:60px; text-align:center;
+  }
+  .year-nav .today-btn,
+  .year-nav .clear-btn{
+    width:auto; padding:0 12px; font-size:12px; font-weight:600;
+    letter-spacing:.02em; height:30px;
+  }
+  .year-nav .clear-btn{
+    background: var(--card);
+    color: var(--muted);
+    border:1px solid var(--line);
+    border-radius:8px;
+    cursor:pointer;
+    transition: all .2s;
+  }
+  .year-nav .clear-btn:hover{
+    background: var(--panel);
+    color: var(--ink);
+    border-color: var(--muted);
+  }
+
+  .hint{
+    font-size:12px; color:var(--muted); text-align:center;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .hint b{ color:var(--ink); }
+
+  .active-code{
+    display:inline-flex; align-items:center; gap:6px;
+    height:30px; padding:0 12px; border-radius:9999px;
+    background:var(--accent); color:#fff;
+    font-size:12px; font-weight:600; white-space:nowrap;
+  }
+  .active-code.empty{ background:var(--muted); opacity:.6; }
+
+  /* =========================================================
+     MASTHEAD  (Row 3) — brand · codes · file-meta
+     Compacted; identical look, less padding.
+     ========================================================= */
+  .masthead{
+    display:grid; grid-template-columns: 190px 1fr 260px;
+    gap:16px; align-items:start; margin-bottom:18px;
+  }
+  .brand{
+    display:grid; place-items:center; padding:14px 10px;
+    background:var(--panel); border:1px solid var(--line); border-radius:10px;
+    height:fit-content;
+  }
+  .brand .bubble{
+    width:56px; aspect-ratio:1; border-radius:50%; background:var(--accent);
+    display:grid; place-items:center; color:#fff; font-weight:700; font-size:20px; letter-spacing:.5px;
+    box-shadow: inset 0 -8px 0 rgba(0,0,0,.04);
+  }
+  .brand h1{ margin:8px 0 0; font-size:16px; font-weight:700; color:var(--accent); text-align:center; }
+  .brand .sub{ font-size:12px; color:var(--muted); text-align:center; margin-top:2px; }
+  .brand .sub #yearLabel{ color:var(--accent); font-weight:700; }
+
+  /* Codes legend (unchanged visual identity) */
+  .codes{ display:grid; grid-template-columns: 1fr 1fr; gap:12px; height:fit-content; align-items:start; }
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:10px;
+    overflow:hidden; height:100%; display:flex; flex-direction:column;
+  }
+  .card h3{
+    margin:0; font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:#fff;
+    background:var(--accent); padding:7px 10px; font-weight:700; flex-shrink:0;
+  }
+  .card table{ width:100%; border-collapse:collapse; flex-grow:1; }
+  .codes table td{ border-bottom:1px solid var(--line); padding:6px 10px; font-size:12.5px; vertical-align:middle; }
+  .codes table tr:last-child td{ border-bottom:0; }
+
+  /* Code buttons (unchanged colors) */
+  .code-btn{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:24px; height:24px; border-radius:4px;
+    background:var(--accent); color:#fff; font-weight:700; font-size:12px;
+    cursor:pointer; transition:all .2s; border:2px solid transparent; user-select:none;
+  }
+  .code-btn:hover{ transform:scale(1.1); box-shadow:0 2px 8px rgba(26,165,239,.4); }
+  .code-btn.active{
+    background:var(--selected); color:var(--ink);
+    border-color:var(--accent);
+    box-shadow:0 0 0 3px rgba(26,165,239,.2);
+  }
+
+  .codes .footnote{
+    padding:8px 12px; font-size:11px; color:var(--muted);
+    border-top:1px solid var(--line);
+  }
+
+  /* File-meta — tight inline grid */
+  .filemeta{ display:grid; grid-template-columns:1fr; gap:6px; height:fit-content; }
+  .filemeta .row{ display:grid; grid-template-columns:62px 1fr; align-items:center; gap:8px; }
+  .filemeta label{ font-size:11px; color:var(--muted); font-weight:600; }
+  .filemeta input{
+    height:30px; border:1px solid var(--line); border-radius:7px; background:var(--field);
+    padding:0 10px; font-size:12.5px; color:var(--ink); width:100%;
+  }
+  .filemeta input:focus{
+    outline:none; border-color:var(--accent);
+    box-shadow:0 0 0 3px rgba(26,165,239,.12);
+  }
+  .save-employee-btn{
+    margin-top:4px; justify-self:start;
+    height:32px; padding:0 14px; border-radius:8px;
+    border:1px solid var(--accent); background:var(--accent); color:#fff;
+    font-size:12px; font-weight:600; cursor:pointer; transition:all .2s;
+  }
+  .save-employee-btn:hover{ background:var(--accent-dark); border-color:var(--accent-dark); }
+
+  /* =========================================================
+     MONTHS GRID  — unchanged from source
+     ========================================================= */
+  .months{ margin-top:14px; display:flex; flex-wrap:wrap; gap:18px; align-items:stretch; }
+  .month{
+    border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--card);
+    display:grid; grid-template-rows: var(--monthHeadH) var(--weekdayH) 1fr;
+    flex:1 1 calc(25% - 18px); min-width:260px;
+  }
+  .month > header{
+    height:var(--monthHeadH);
+    background:var(--header); color:#fff; display:flex; align-items:center; padding:0 12px;
+    font-weight:700; letter-spacing:.02em; border-bottom:1px solid var(--line);
+  }
+  .month > header h3{ margin:0; font-size:14px; }
+
+  /* Current-month emphasis — header glows accent blue with a "Today" tag */
+  .month.is-current-month > header{
+    background: var(--accent);
+    box-shadow: inset 0 -2px 0 var(--accent-dark);
+  }
+  .month.is-current-month > header h3::after{
+    content: " · Today";
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    margin-left: 6px;
+    opacity: .85;
+  }
+
+  .weekdays{
+    position:relative; height:var(--weekdayH);
+    display:grid; grid-template-columns:repeat(7, 1fr);
+    border-bottom:1px solid var(--line); background:none;
+  }
+  .weekdays::after{
+    content:""; position:absolute; inset:0 1px 1px 1px; pointer-events:none;
+    background-image:
+      linear-gradient(var(--line),var(--line)),
+      linear-gradient(var(--line),var(--line)),
+      linear-gradient(var(--line),var(--line)),
+      linear-gradient(var(--line),var(--line)),
+      linear-gradient(var(--line),var(--line)),
+      linear-gradient(var(--line),var(--line));
+    background-size:1px 100%,1px 100%,1px 100%,1px 100%,1px 100%,1px 100%;
+    background-repeat:no-repeat;
+    background-position: calc(100%/7) 0, calc(200%/7) 0, calc(300%/7) 0, calc(400%/7) 0, calc(500%/7) 0, calc(600%/7) 0;
+  }
+  .weekdays span{
+    position:relative; z-index:3;
+    display:flex; align-items:center; justify-content:flex-start;
+    padding:6px 8px; text-transform:uppercase; font-size:11px; color:var(--accent-dark);
+  }
+  .weekdays .weekday{ color:var(--weekday-text); background:transparent; }
+  .weekdays .weekend{ color:var(--weekend-text); }
+
+  .grid{
+    position:relative; list-style:none; margin:0; padding:0; display:grid;
+    grid-template-columns:repeat(7, 1fr); grid-auto-rows:var(--rowH);
+    border:0; outline:0; box-shadow:none; background:none;
+  }
+  .grid::after{
+    content:""; position:absolute; inset:0 1px 1px 1px; pointer-events:none;
+    background-image:
+      linear-gradient(var(--line),var(--line)),
+      linear-gradient(var(--line),var(--line)),
+      linear-gradient(var(--line),var(--line)),
+      linear-gradient(var(--line),var(--line)),
+      linear-gradient(var(--line),var(--line)),
+      linear-gradient(var(--line),var(--line)),
+      linear-gradient(to bottom, var(--line) 1px, transparent 0);
+    background-size:1px 100%,1px 100%,1px 100%,1px 100%,1px 100%,1px 100%,100% var(--rowH);
+    background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,repeat-y;
+    background-position: calc(100%/7) 0, calc(200%/7) 0, calc(300%/7) 0, calc(400%/7) 0, calc(500%/7) 0, calc(600%/7) 0, 0 var(--rowH);
+  }
+
+  .grid .day{
+    position:relative; padding:6px; font-size:11px; color:var(--ink);
+    cursor:pointer; transition:background .2s ease;
+  }
+  .grid .day:hover{ background:var(--hover); }
+  .grid .day.selected{
+    background:rgba(255,215,0,.2);
+    box-shadow:inset 0 0 0 2px var(--selected);
+  }
+  .grid .day:first-child{ grid-column:var(--start, 1); }
+
+  .day > b{
+    position:absolute; left:6px; top:6px;
+    font-weight:600; opacity:.8; font-size:11px; pointer-events:none;
+  }
+  .day .code-marker{
+    position:absolute; right:4px; top:4px;
+    background:var(--accent); color:#fff;
+    font-size:10px; font-weight:700; padding:2px 4px; border-radius:3px; line-height:1;
+    pointer-events:none;
+  }
+  /* Preserved per-code marker colors */
+  .day .code-marker.code-U{ background:#ff6b6b; }
+  .day .code-marker.code-L{ background:#ffa94d; }
+  .day .code-marker.code-I{ background:#8ce99a; }
+  .day .code-marker.code-S{ background:#ff6b6b; }
+  .day .code-marker.code-V{ background:#74c0fc; }
+  .day .code-marker.code-P{ background:#b197fc; }
+  .day .code-marker.code-H{ background:#ffd43b; }
+  .day .code-marker.code-X{ background:#868e96; }
+  .day .code-marker.code-D{ background:#e03131; }
+  .day .code-marker.code-W{ background:#fd7e14; }
+  .day .code-marker.code-R{ background:#1971c2; }
+
+  .day.today{ background:rgba(26,165,239,.1); }
+  .day.today > b{ color:var(--accent); font-weight:700; }
+
+  /* =========================================================
+     RESPONSIVE
+     ========================================================= */
+  @media (max-width: 1200px){ .month{ flex-basis: calc(33.333% - 18px);} }
+  @media (max-width: 960px){
+    .toolbar{ grid-template-columns: 1fr auto; }
+    .tb-search{ grid-column:1 / -1; order:-1; }
+    .chip{ max-width:none; }
+  }
+  @media (max-width: 900px){ .month{ flex-basis: calc(50% - 18px);} }
+  @media (max-width: 1100px){
+    .masthead{ grid-template-columns: 1fr; gap:12px; }
+    .brand{ display:flex; align-items:center; gap:14px; padding:12px 14px; }
+    .brand .bubble{ width:44px; height:44px; font-size:18px; }
+    .brand h1{ margin:0; }
+    .brand .sub{ margin:0; }
+    .codes{ grid-template-columns: 1fr 1fr; }
+    .filemeta{ background:var(--panel); padding:14px; border-radius:10px; border:1px solid var(--line); }
+  }
+  @media (max-width: 800px){
+    .codes{ grid-template-columns: 1fr; }
+    .subbar{ grid-template-columns: 1fr; row-gap:8px; }
+    .hint{ order:3; }
+    .active-code{ justify-self:start; }
+    .year-nav{ flex-wrap:wrap; justify-content:center; }
+  }
+  @media (max-width: 640px){
+    .page{
+      display:flex;
+      flex-direction:column;
+      padding:8px 10px 32px;
+    }
+    .top-panel{
+      display:contents;
+    }
+    .toolbar,
+    .subbar{
+      margin-bottom:8px;
+    }
+    .toolbar{
+      order:1;
+      position:sticky;
+      top:0;
+      grid-template-columns:1fr;
+      gap:8px;
+      padding:8px;
+    }
+    .tb-search{ grid-column:auto; order:0; }
+    .chip{
+      width:100%;
+      max-width:none;
+      justify-content:center;
+    }
+    .tb-actions{
+      width:100%;
+      justify-content:center;
+    }
+    .tb-utils{
+      display:none;
+    }
+    .subbar{
+      order:2;
+      grid-template-columns:1fr auto;
+      row-gap:8px;
+      padding:8px;
+    }
+    .year-nav{
+      grid-column:1 / -1;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+    .active-code{
+      justify-self:start;
+    }
+    .hint{
+      order:0;
+      white-space:normal;
+      line-height:1.35;
+      text-align:right;
+    }
+    .masthead{
+      display:contents;
+    }
+    .brand{
+      order:3;
+      display:flex;
+      align-items:center;
+      gap:14px;
+      padding:10px 12px;
+    }
+    .brand .bubble{ width:38px; height:38px; font-size:16px; }
+    .brand h1{ margin:0; text-align:left; }
+    .brand .sub{ margin:0; text-align:left; }
+    .codes{
+      order:4;
+      grid-template-columns:1fr;
+      gap:6px;
+      margin-bottom:10px;
+    }
+    .codes .card{
+      display:block;
+      min-height:0;
+      height:auto;
+      border-radius:10px;
+    }
+    .codes .card h3{
+      padding:6px 10px;
+      font-size:10px;
+    }
+    .codes table,
+    .codes tbody{
+      display:block;
+      width:100%;
+    }
+    .codes tbody{
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+      padding:8px;
+    }
+    .codes tr{
+      display:contents;
+    }
+    .codes table td{
+      display:none;
+      border:0 !important;
+      padding:0 !important;
+      width:auto !important;
+    }
+    .codes table td:has(.code-btn){
+      display:block;
+    }
+    .codes .code-btn{
+      width:30px;
+      height:28px;
+      border-radius:7px;
+    }
+    .codes .footnote{
+      display:none;
+    }
+    .filemeta{
+      order:6;
+      background:var(--panel);
+      padding:12px;
+      border:1px solid var(--line);
+      border-radius:10px;
+    }
+    .months{
+      order:5;
+      gap:14px;
+      margin-top:10px;
+    }
+    .month{
+      flex-basis:100%;
+      scroll-margin-top:10px;
+    }
+  }
+  @media (max-width: 480px){
+    .page{ padding:10px 12px 32px; }
+    .filemeta .row{ grid-template-columns:1fr; gap:2px; }
+    .save-employee-btn{ width:100%; justify-self:stretch; }
+    .tb-actions{ width:100%; justify-content:flex-start; }
+  }
+
+  /* =========================================================
+     DARK MODE — auto + manual override (preserved)
+     ========================================================= */
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ink:#e7eaf0; --muted:#9aa4b2; --bg:#0f1216; --panel:#161a1f;
+      --card:#0f141a; --field:#0f141a; --line:#2a3139; --header:#2f343c;
+      --accent:#1aa5ef; --accent-dark:#63c5ff;
+      --weekday-text:#a9b2bf; --weekend-text:var(--accent-dark);
+      --hover:#1a2332;
+    }
+    .brand .bubble{ box-shadow: inset 0 -8px 0 rgba(255,255,255,.06); }
+    .day.today{ background:rgba(26,165,239,.15); }
+  }
+  @media (prefers-contrast: more){
+    :root{ --line:#434b56; --ink:#ffffff; --muted:#d0d6df; }
+  }
+  html:has(#darkmode:checked){
+    --ink:#e7eaf0; --muted:#9aa4b2; --bg:#0f1216; --panel:#161a1f;
+    --card:#0f141a; --field:#0f141a; --line:#2a3139; --header:#2f343c;
+    --accent:#1aa5ef; --accent-dark:#63c5ff;
+    --weekday-text:#a9b2bf; --weekend-text:var(--accent-dark);
+    --hover:#1a2332;
+  }
+  html:has(#darkmode:checked) .day.today{ background:rgba(26,165,239,.15); }
+
+  /* =========================================================
+     PRINT
+     ========================================================= */
+  @media print{
+    @page{ size:letter landscape; margin:10mm; }
+    body{ background:#fff; }
+    .page{ padding:0; }
+    .toolbar, .subbar{ display:none; }
+    .brand, .card, .month{ break-inside:avoid; }
+    .day{ cursor:default !important; }
+    .day:hover{ background:transparent !important; }
+  }
+
+  /* =========================================================
+     TOAST
+     ========================================================= */
+  .toast{
+    position:fixed; bottom:20px; right:20px;
+    padding:12px 20px; background:var(--accent); color:#fff;
+    border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,.2);
+    font-size:14px; font-weight:600;
+    opacity:0; transform:translateY(20px);
+    transition:all .3s; pointer-events:none; z-index:2000;
+  }
+  .toast.show{ opacity:1; transform:translateY(0); pointer-events:all; }
+  .toast.success{ background:var(--success); }
+  .toast.error{ background:var(--danger); }
+</style>
+</head>
+<body>
+  <div class="page">
+
+    <aside class="top-panel">
+
+    <!-- ===== Row 1: TOOLBAR (sticky) ===== -->
+    <div class="toolbar" role="toolbar" aria-label="Employee actions">
+      <div class="tb-search">
+        <input type="text" id="employeeSearch" placeholder="Search employees by name…" autocomplete="off" />
+        <div class="employee-dropdown" id="employeeDropdown"></div>
+      </div>
+
+      <div class="chip empty" id="currentEmployeeDisplay" title="Currently selected employee">No employee selected</div>
+
+      <div class="tb-actions">
+        <button class="btn primary" id="newEmployeeBtn" title="Start a new employee record">+ New</button>
+        <button class="btn" id="viewAllBtn" title="View all employees">List</button>
+        <button class="btn subtle icon" id="deleteEmployeeBtn" title="Delete the current employee" aria-label="Delete current employee">🗑</button>
+
+        <details class="export-menu">
+          <summary class="btn" title="Import or export attendance data">Data ▾</summary>
+          <div class="menu" role="menu">
+            <button id="importBtn" role="menuitem">Import CSV…</button>
+            <button id="exportCurrentBtn" role="menuitem">Export current · CSV</button>
+            <button id="exportAllBtn" role="menuitem">Export all · CSV</button>
+          </div>
+        </details>
+      </div>
+
+      <div class="tb-utils">
+        <div class="pos-picker" role="radiogroup" aria-label="Toolbar position">
+          <label title="Dock toolbar at top"><input type="radio" name="tbPos" value="top" checked><span aria-hidden="true">⬆</span></label>
+          <label title="Dock toolbar at left"><input type="radio" name="tbPos" value="left"><span aria-hidden="true">⬅</span></label>
+          <label title="Dock toolbar at right"><input type="radio" name="tbPos" value="right"><span aria-hidden="true">➡</span></label>
+        </div>
+
+        <label class="tb-theme" title="Toggle dark mode">
+          <input type="checkbox" id="darkmode">
+          <span class="switch" aria-hidden="true"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- ===== Row 2: SUB-BAR (year nav + active code + hint) ===== -->
+    <div class="subbar">
+      <div class="year-nav">
+        <button id="prevYear" title="Previous year" aria-label="Previous year">‹</button>
+        <span class="year-display" id="yearDisplay">2027</span>
+        <button id="nextYear" title="Next year" aria-label="Next year">›</button>
+        <button id="todayBtn" class="btn today-btn" title="Jump to current year">Today</button>
+        <button id="clearBtn" class="clear-btn" title="Clear all marks for current employee">Clear Marks</button>
+      </div>
+
+      <div class="hint" id="hintBar">
+        <b>Tip:</b> select a code below, then click days to mark them.
+      </div>
+
+      <div class="active-code empty" id="activeCodeDisplay">No code selected</div>
+    </div>
+
+    <!-- ===== Row 3: MASTHEAD (brand · codes · file-meta) ===== -->
+    <section class="masthead">
+      <div class="brand">
+        <div class="bubble">P</div>
+        <h1>Employee</h1>
+        <div class="sub">Payroll Calendar <span id="yearLabel">2027</span></div>
+      </div>
+
+      <div class="codes">
+        <!-- Absence Codes -->
+        <div class="card">
+          <h3>Absence Codes</h3>
+          <table>
+            <tr>
+              <td style="width:28px;text-align:center;border-right:1px solid var(--line)"><span class="code-btn" data-code="U" title="Mark as Unexcused">U</span></td>
+              <td style="border-right:1px solid var(--line)">Unexcused</td>
+              <td style="width:28px;text-align:center;border-right:1px solid var(--line)"><span class="code-btn" data-code="V" title="Mark as Vacation">V</span></td>
+              <td>Vacation</td>
+            </tr>
+            <tr>
+              <td style="text-align:center;border-right:1px solid var(--line)"><span class="code-btn" data-code="L" title="Mark as Late">L</span></td>
+              <td style="border-right:1px solid var(--line)">Late</td>
+              <td style="text-align:center;border-right:1px solid var(--line)"><span class="code-btn" data-code="P" title="Mark as Provincial Holiday">P</span></td>
+              <td>Provincial Holiday</td>
+            </tr>
+            <tr>
+              <td style="text-align:center;border-right:1px solid var(--line)"><span class="code-btn" data-code="I" title="Mark as Illness">I</span></td>
+              <td style="border-right:1px solid var(--line)">Illness</td>
+              <td style="text-align:center;border-right:1px solid var(--line)"><span class="code-btn" data-code="H" title="Mark as National/Statutory Holiday">H</span></td>
+              <td>National / Statutory Holiday</td>
+            </tr>
+            <tr>
+              <td style="text-align:center;border-right:1px solid var(--line)"><span class="code-btn" data-code="S" title="Mark as Suspended">S</span></td>
+              <td style="border-right:1px solid var(--line)">Suspended</td>
+              <td style="text-align:center;border-right:1px solid var(--line)"><span class="code-btn" data-code="X" title="Mark as Lay-off">X</span></td>
+              <td>Lay-off</td>
+            </tr>
+          </table>
+        </div>
+
+        <!-- Other Codes -->
+        <div class="card">
+          <h3>Other Codes</h3>
+          <table>
+            <tr>
+              <td style="width:28px;text-align:center"><span class="code-btn" data-code="D" title="Mark as Discipline">D</span></td>
+              <td>Discipline*</td>
+            </tr>
+            <tr>
+              <td style="text-align:center"><span class="code-btn" data-code="W" title="Mark as Warning">W</span></td>
+              <td>Warning*</td>
+            </tr>
+            <tr>
+              <td style="text-align:center"><span class="code-btn" data-code="R" title="Mark as Review">R</span></td>
+              <td>Review*</td>
+            </tr>
+          </table>
+          <div class="footnote">These dates should be documented and placed in the employee's folder.</div>
+        </div>
+      </div>
+
+      <!-- File meta -->
+      <div class="filemeta">
+        <div class="row"><label>File No.</label><input type="text" id="fileNo" placeholder="Enter file number" /></div>
+        <div class="row"><label>Name</label><input type="text" id="employeeName" placeholder="First Last" /></div>
+        <div class="row"><label>Hire</label><input type="date" id="hireDate" /></div>
+        <div class="row"><label>Dept</label><input type="text" id="department" placeholder="Enter department" /></div>
+        <button class="save-employee-btn" id="saveEmployeeBtn">Save Employee</button>
+      </div>
+    </section>
+
+    </aside>
+
+    <!-- 12-month grid -->
+    <section class="months" id="monthsContainer"></section>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Enhanced Calendar with Employee Management and CSV Export
+    // Behavior preserved verbatim from calendar_emp_digital-w-Export2-BU.html
+    (function() {
+      'use strict';
+
+      // State management
+      let currentYear = 2027;
+      let activeCode = null;
+      let selectedDates = [];
+      let currentEmployeeId = null;
+
+      // Employee data structure
+      let employees = {};
+      let employeeMarks = {}; // { employeeId: { "YYYY-MM-DD": "code" } }
+
+      const today = new Date();
+      const currentActualYear = today.getFullYear();
+      const currentMonth = today.getMonth();
+      const currentDay = today.getDate();
+
+      const monthNames = ['January','February','March','April','May','June',
+                          'July','August','September','October','November','December'];
+
+      const codeDescriptions = {
+        'U':'Unexcused','L':'Late','I':'Illness','S':'Suspended',
+        'V':'Vacation','P':'Provincial Holiday','H':'National/Statutory Holiday',
+        'X':'Lay-off','D':'Discipline','W':'Warning','R':'Review'
+      };
+
+      // -------- Storage --------
+      function saveToStorage(){
+        try{
+          if (typeof localStorage !== 'undefined') {
+            localStorage.setItem('payrollEmployees', JSON.stringify(employees));
+            localStorage.setItem('payrollMarks', JSON.stringify(employeeMarks));
+            localStorage.setItem('currentEmployeeId', currentEmployeeId || '');
+          }
+        } catch(e){ console.log('Storage not available'); }
+      }
+      function loadFromStorage(){
+        try{
+          if (typeof localStorage !== 'undefined') {
+            const e1 = localStorage.getItem('payrollEmployees');
+            const e2 = localStorage.getItem('payrollMarks');
+            const e3 = localStorage.getItem('currentEmployeeId');
+            if (e1) employees = JSON.parse(e1);
+            if (e2) employeeMarks = JSON.parse(e2);
+            if (e3) currentEmployeeId = e3;
+          }
+        } catch(e){ console.log('Storage not available'); }
+      }
+
+      // -------- Toast --------
+      function showToast(message, type = 'success'){
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.className = `toast ${type} show`;
+        setTimeout(()=> toast.classList.remove('show'), 3000);
+      }
+
+      // -------- Employee CRUD --------
+      function generateEmployeeId(){
+        return 'emp_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+      }
+
+      function saveEmployee(){
+        const fileNo = document.getElementById('fileNo').value.trim();
+        const name = document.getElementById('employeeName').value.trim();
+        const hireDate = document.getElementById('hireDate').value;
+        const department = document.getElementById('department').value.trim();
+
+        if (!name){ showToast('Please enter employee name', 'error'); return; }
+
+        let employeeId = currentEmployeeId;
+        if (!employeeId || (employees[employeeId] && employees[employeeId].name !== name)){
+          const existing = Object.entries(employees).find(([id, emp]) => emp.name === name);
+          employeeId = existing ? existing[0] : generateEmployeeId();
+        }
+
+        employees[employeeId] = {
+          fileNo, name, hireDate, department,
+          createdAt: employees[employeeId]?.createdAt || new Date().toISOString()
+        };
+        if (!employeeMarks[employeeId]) employeeMarks[employeeId] = {};
+
+        currentEmployeeId = employeeId;
+        saveToStorage();
+        updateEmployeeDisplay();
+        updateCalendar();
+        showToast(`Employee "${name}" saved successfully`);
+      }
+
+      function loadEmployee(employeeId){
+        if (!employees[employeeId]) return;
+        const emp = employees[employeeId];
+        document.getElementById('fileNo').value = emp.fileNo || '';
+        document.getElementById('employeeName').value = emp.name || '';
+        document.getElementById('hireDate').value = emp.hireDate || '';
+        document.getElementById('department').value = emp.department || '';
+        currentEmployeeId = employeeId;
+        updateEmployeeDisplay();
+        updateCalendar();
+        saveToStorage();
+      }
+
+      function searchEmployees(query){
+        query = query.toLowerCase();
+        return Object.entries(employees).filter(([id, emp])=>{
+          const name = emp.name.toLowerCase();
+          return name.includes(query) || name.split(' ').some(part => part.startsWith(query));
+        });
+      }
+
+      function updateEmployeeDisplay(){
+        const chip = document.getElementById('currentEmployeeDisplay');
+        if (currentEmployeeId && employees[currentEmployeeId]){
+          chip.textContent = employees[currentEmployeeId].name;
+          chip.classList.remove('empty');
+        } else {
+          chip.textContent = 'No employee selected';
+          chip.classList.add('empty');
+        }
+      }
+
+      function showEmployeeDropdown(results){
+        const dropdown = document.getElementById('employeeDropdown');
+        if (results.length === 0){
+          dropdown.innerHTML = '<div class="employee-item">No employees found</div>';
+        } else {
+          dropdown.innerHTML = results.map(([id, emp]) => `
+            <div class="employee-item" data-id="${id}">
+              <div class="employee-item-name">${emp.name}</div>
+              <div class="employee-item-details">
+                ${emp.fileNo ? `File: ${emp.fileNo} | ` : ''}
+                ${emp.department || 'No department'}
+                ${emp.hireDate ? ` | Hired: ${new Date(emp.hireDate).toLocaleDateString()}` : ''}
+              </div>
+              <div class="employee-item-actions">
+                <button class="employee-item-btn select" data-action="select" data-id="${id}">Select</button>
+                <button class="employee-item-btn delete" data-action="delete" data-id="${id}">Delete</button>
+              </div>
+            </div>
+          `).join('');
+        }
+        dropdown.classList.add('active');
+
+        dropdown.querySelectorAll('.employee-item-btn').forEach(btn=>{
+          btn.addEventListener('click', (e)=>{
+            e.stopPropagation();
+            const action = btn.dataset.action;
+            const employeeId = btn.dataset.id;
+            if (action === 'select'){
+              loadEmployee(employeeId);
+              dropdown.classList.remove('active');
+              document.getElementById('employeeSearch').value = '';
+            } else if (action === 'delete'){
+              deleteEmployee(employeeId);
+            }
+          });
+        });
+      }
+
+      function deleteEmployee(employeeId){
+        if (!employeeId || !employees[employeeId]) return;
+        const employee = employees[employeeId];
+        if (confirm(`Are you sure you want to delete employee "${employee.name}"? This will also delete all their attendance marks.`)){
+          delete employees[employeeId];
+          delete employeeMarks[employeeId];
+          if (currentEmployeeId === employeeId){
+            currentEmployeeId = null;
+            document.getElementById('fileNo').value = '';
+            document.getElementById('employeeName').value = '';
+            document.getElementById('hireDate').value = '';
+            document.getElementById('department').value = '';
+            updateEmployeeDisplay();
+            updateCalendar();
+          }
+          saveToStorage();
+          const dropdown = document.getElementById('employeeDropdown');
+          if (dropdown.classList.contains('active')){
+            showEmployeeDropdown(Object.entries(employees));
+          }
+          showToast(`Employee "${employee.name}" deleted successfully`);
+        }
+      }
+
+      // -------- Calendar generation --------
+      function getFirstDayOfMonth(year, month){ return new Date(year, month, 1).getDay(); }
+      function getDaysInMonth(year, month){ return new Date(year, month + 1, 0).getDate(); }
+      function formatDate(year, month, day){
+        return `${year}-${String(month + 1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+      }
+
+      function generateMonth(year, monthIndex){
+        const firstDay = getFirstDayOfMonth(year, monthIndex);
+        const daysInMonth = getDaysInMonth(year, monthIndex);
+        const gridStart = firstDay + 1;
+        const currentMarks = currentEmployeeId ? (employeeMarks[currentEmployeeId] || {}) : {};
+
+        const isCurrentMonth = (year === currentActualYear && monthIndex === currentMonth);
+        let html = `
+          <article class="month${isCurrentMonth ? ' is-current-month' : ''}" style="--start:${gridStart}">
+            <header><h3>${monthNames[monthIndex]}</h3></header>
+            <div class="weekdays">
+              <span class="weekend">Sun</span>
+              <span class="weekday">Mon</span>
+              <span class="weekday">Tue</span>
+              <span class="weekday">Wed</span>
+              <span class="weekday">Thu</span>
+              <span class="weekday">Fri</span>
+              <span class="weekend">Sat</span>
+            </div>
+            <ol class="grid">`;
+        for (let day = 1; day <= daysInMonth; day++){
+          const dateStr = formatDate(year, monthIndex, day);
+          const isToday = (year === currentActualYear && monthIndex === currentMonth && day === currentDay);
+          const isSelected = selectedDates.includes(dateStr);
+          const markedCode = currentMarks[dateStr];
+          let cls = 'day';
+          if (isToday) cls += ' today';
+          if (isSelected) cls += ' selected';
+          let marker = '';
+          if (markedCode) marker = `<span class="code-marker code-${markedCode}">${markedCode}</span>`;
+          html += `<li class="${cls}" data-date="${dateStr}"><b>${day.toString().padStart(2,'0')}</b>${marker}</li>`;
+        }
+        html += `</ol></article>`;
+        return html;
+      }
+
+      function generateYear(year){
+        let s = '';
+        for (let m = 0; m < 12; m++) s += generateMonth(year, m);
+        return s;
+      }
+
+      function shouldAutoFocusCurrentMonth(){
+        return currentYear === currentActualYear
+          && window.matchMedia('(max-width: 640px)').matches;
+      }
+
+      function scrollToCurrentMonthOnMobile(){
+        if (!shouldAutoFocusCurrentMonth()) return;
+        const current = document.querySelector('.month.is-current-month');
+        if (!current) return;
+
+        window.requestAnimationFrame(() => {
+          current.scrollIntoView({ block: 'start', inline: 'nearest', behavior: 'auto' });
+        });
+      }
+
+      function updateCalendar(){
+        const container = document.getElementById('monthsContainer');
+        const yearDisplay = document.getElementById('yearDisplay');
+        const yearLabel = document.getElementById('yearLabel');
+        container.innerHTML = generateYear(currentYear);
+        yearDisplay.textContent = currentYear;
+        yearLabel.textContent = currentYear;
+        attachDayListeners();
+      }
+
+      // -------- Code selection --------
+      function handleCodeButtonClick(e){
+        const code = e.target.dataset.code;
+        document.querySelectorAll('.code-btn').forEach(b => b.classList.remove('active'));
+        if (activeCode === code){ activeCode = null; updateActiveCodeDisplay(); }
+        else { activeCode = code; e.target.classList.add('active'); updateActiveCodeDisplay(); }
+      }
+      function updateActiveCodeDisplay(){
+        const el = document.getElementById('activeCodeDisplay');
+        if (activeCode){
+          el.textContent = `Active: ${activeCode} — ${codeDescriptions[activeCode]}`;
+          el.classList.remove('empty');
+        } else {
+          el.textContent = 'No code selected';
+          el.classList.add('empty');
+        }
+      }
+
+      // -------- Day click --------
+      function handleDayClick(e){
+        if (!currentEmployeeId){ showToast('Please select or create an employee first', 'error'); return; }
+        const dayEl = e.currentTarget;
+        const dateStr = dayEl.dataset.date;
+        if (!employeeMarks[currentEmployeeId]) employeeMarks[currentEmployeeId] = {};
+
+        if (!activeCode){
+          if (selectedDates.includes(dateStr)){
+            selectedDates = selectedDates.filter(d => d !== dateStr);
+            dayEl.classList.remove('selected');
+          } else {
+            selectedDates.push(dateStr);
+            dayEl.classList.add('selected');
+          }
+        } else {
+          if (employeeMarks[currentEmployeeId][dateStr] === activeCode){
+            delete employeeMarks[currentEmployeeId][dateStr];
+            const marker = dayEl.querySelector('.code-marker');
+            if (marker) marker.remove();
+          } else {
+            employeeMarks[currentEmployeeId][dateStr] = activeCode;
+            const existing = dayEl.querySelector('.code-marker');
+            if (existing) existing.remove();
+            const marker = document.createElement('span');
+            marker.className = `code-marker code-${activeCode}`;
+            marker.textContent = activeCode;
+            dayEl.appendChild(marker);
+          }
+          saveToStorage();
+        }
+      }
+
+      function attachDayListeners(){
+        document.querySelectorAll('.grid .day').forEach(day => day.addEventListener('click', handleDayClick));
+      }
+
+      function clearAllMarks(){
+        if (!currentEmployeeId){ showToast('No employee selected', 'error'); return; }
+        if (confirm(`Clear all marks for ${employees[currentEmployeeId].name}?`)){
+          employeeMarks[currentEmployeeId] = {};
+          selectedDates = [];
+          saveToStorage();
+          updateCalendar();
+          showToast('All marks cleared');
+        }
+      }
+
+      // -------- CSV Export --------
+      function escapeCSV(value){
+        if (value === null || value === undefined) return '';
+        const s = String(value);
+        if (s.includes(',') || s.includes('\n') || s.includes('"')) return '"' + s.replace(/"/g,'""') + '"';
+        return s;
+      }
+      function generateEmployeeCSVRow(employeeId, year){
+        const employee = employees[employeeId];
+        const marks = employeeMarks[employeeId] || {};
+        const rowData = [
+          employee.fileNo || '', employee.name || '',
+          employee.hireDate || '', employee.department || ''
+        ];
+        const codeCounts = {};
+        const yearMarks = {};
+        Object.keys(codeDescriptions).forEach(code => codeCounts[code] = 0);
+        Object.entries(marks).forEach(([date, code]) => {
+          if (date.startsWith(String(year))){
+            yearMarks[date] = code;
+            if (codeCounts.hasOwnProperty(code)) codeCounts[code]++;
+          }
+        });
+        Object.keys(codeDescriptions).forEach(code => rowData.push(codeCounts[code]));
+        for (let month = 0; month < 12; month++){
+          const monthDates = [];
+          const dim = getDaysInMonth(year, month);
+          for (let day = 1; day <= dim; day++){
+            const ds = formatDate(year, month, day);
+            const m = yearMarks[ds];
+            if (m) monthDates.push(`${day}:${m}`);
+          }
+          rowData.push(monthDates.join(' '));
+        }
+        return rowData.map(escapeCSV).join(',');
+      }
+      function generateCSVHeaders(){
+        const headers = ['File No.','Name','Hire Date','Department'];
+        Object.entries(codeDescriptions).forEach(([code, desc]) => headers.push(`${code} (${desc})`));
+        monthNames.forEach(m => headers.push(m));
+        return headers.map(escapeCSV).join(',');
+      }
+      function downloadCSV(content, filename){
+        const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        const url = URL.createObjectURL(blob);
+        link.setAttribute('href', url);
+        link.setAttribute('download', filename);
+        link.style.visibility = 'hidden';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(()=> URL.revokeObjectURL(url), 100);
+      }
+      function exportCurrentEmployee(){
+        if (!currentEmployeeId){ showToast('Please select an employee first', 'error'); return; }
+        const employee = employees[currentEmployeeId];
+        const csv = generateCSVHeaders() + '\n' + generateEmployeeCSVRow(currentEmployeeId, currentYear);
+        const filename = `${employee.name.replace(/[^a-z0-9]/gi,'_')}_${currentYear}_payroll.csv`;
+        downloadCSV(csv, filename);
+        showToast(`Exported data for ${employee.name}`, 'success');
+      }
+      function exportAllEmployees(){
+        const ids = Object.keys(employees);
+        if (ids.length === 0){ showToast('No employees to export', 'error'); return; }
+        let csv = generateCSVHeaders() + '\n';
+        ids.forEach((id, i) => { if (i > 0) csv += '\n'; csv += generateEmployeeCSVRow(id, currentYear); });
+        downloadCSV(csv, `all_employees_${currentYear}_payroll.csv`);
+        showToast(`Exported data for ${ids.length} employee(s)`, 'success');
+      }
+
+      // -------- CSV Import --------
+      // Robust CSV parser: handles quoted fields, escaped quotes, CRLF.
+      function parseCSV(text){
+        const rows = [];
+        let row = [];
+        let field = '';
+        let inQuotes = false;
+        for (let i = 0; i < text.length; i++){
+          const c = text[i];
+          if (inQuotes){
+            if (c === '"' && text[i+1] === '"'){ field += '"'; i++; }
+            else if (c === '"'){ inQuotes = false; }
+            else field += c;
+          } else {
+            if (c === '"'){ inQuotes = true; }
+            else if (c === ','){ row.push(field); field = ''; }
+            else if (c === '\n'){ row.push(field); rows.push(row); row = []; field = ''; }
+            else if (c === '\r'){ /* skip — handled by \n */ }
+            else field += c;
+          }
+        }
+        if (field !== '' || row.length > 0){ row.push(field); rows.push(row); }
+        // Drop trailing blank rows
+        while (rows.length && rows[rows.length-1].every(v => v === '')) rows.pop();
+        return rows;
+      }
+
+      // Apply parsed CSV rows to the data model.
+      // Returns the count of employees imported.
+      function importFromCSV(text, importYear){
+        const rows = parseCSV(text);
+        if (rows.length < 2){ showToast('Empty or invalid CSV', 'error'); return 0; }
+
+        let imported = 0;
+        let skipped = 0;
+
+        for (let r = 1; r < rows.length; r++){
+          const row = rows[r];
+          // Expected layout: 4 meta + 11 code counts + 12 month cells = 27 columns.
+          // We only require the first 4 + last 12 (month columns) to be usable.
+          if (row.length < 16){ skipped++; continue; }
+
+          const fileNo = (row[0] || '').trim();
+          const name = (row[1] || '').trim();
+          const hireDate = (row[2] || '').trim();
+          const department = (row[3] || '').trim();
+          if (!name){ skipped++; continue; }
+
+          // Upsert by name
+          let employeeId = Object.entries(employees).find(([id, emp]) => emp.name === name)?.[0];
+          if (!employeeId) employeeId = generateEmployeeId();
+
+          employees[employeeId] = {
+            fileNo, name, hireDate, department,
+            createdAt: employees[employeeId]?.createdAt || new Date().toISOString()
+          };
+          if (!employeeMarks[employeeId]) employeeMarks[employeeId] = {};
+
+          // Clear existing marks for the target year so re-imports are idempotent
+          Object.keys(employeeMarks[employeeId]).forEach(date => {
+            if (date.startsWith(String(importYear))) delete employeeMarks[employeeId][date];
+          });
+
+          // Last 12 columns are months Jan..Dec, format "day:code day:code …"
+          const monthCols = row.slice(-12);
+          for (let m = 0; m < 12; m++){
+            const cell = (monthCols[m] || '').trim();
+            if (!cell) continue;
+            const pairs = cell.split(/\s+/);
+            for (const pair of pairs){
+              const [dayStr, code] = pair.split(':');
+              const day = parseInt(dayStr, 10);
+              if (!isNaN(day) && code && codeDescriptions[code]){
+                const ds = formatDate(importYear, m, day);
+                employeeMarks[employeeId][ds] = code;
+              }
+            }
+          }
+          imported++;
+        }
+
+        saveToStorage();
+        updateEmployeeDisplay();
+        updateCalendar();
+
+        const msg = `Imported ${imported} employee(s) into ${importYear}` + (skipped ? ` (${skipped} row(s) skipped)` : '');
+        showToast(msg, imported ? 'success' : 'error');
+        return imported;
+      }
+
+      // Open file picker and apply selected CSV.
+      function triggerImport(){
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = '.csv,text/csv';
+        input.style.display = 'none';
+        input.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+
+          // Detect year from filename pattern …_YYYY_payroll.csv
+          let importYear = currentYear;
+          const m = file.name.match(/_(\d{4})_payroll/i);
+          if (m) importYear = parseInt(m[1], 10);
+
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const text = ev.target.result;
+            const ok = confirm(
+              `Import "${file.name}" into year ${importYear}?\n\n` +
+              `• Employees are matched by name and updated in place\n` +
+              `• Marks for ${importYear} on imported employees will be replaced\n` +
+              `• Other years are untouched`
+            );
+            if (ok) importFromCSV(text, importYear);
+          };
+          reader.readAsText(file);
+        });
+        document.body.appendChild(input);
+        input.click();
+        setTimeout(() => input.remove(), 200);
+      }
+
+      // -------- Listeners --------
+      function initializeControls(){
+        // Year nav
+        document.getElementById('prevYear').addEventListener('click', () => { currentYear--; updateCalendar(); });
+        document.getElementById('nextYear').addEventListener('click', () => { currentYear++; updateCalendar(); });
+        document.getElementById('todayBtn').addEventListener('click', () => {
+          currentYear = currentActualYear;
+          updateCalendar();
+          scrollToCurrentMonthOnMobile();
+        });
+        document.getElementById('clearBtn').addEventListener('click', clearAllMarks);
+
+        // Employee management
+        document.getElementById('saveEmployeeBtn').addEventListener('click', saveEmployee);
+        document.getElementById('newEmployeeBtn').addEventListener('click', () => {
+          currentEmployeeId = null;
+          document.getElementById('fileNo').value = '';
+          document.getElementById('employeeName').value = '';
+          document.getElementById('hireDate').value = '';
+          document.getElementById('department').value = '';
+          updateEmployeeDisplay();
+          updateCalendar();
+        });
+        document.getElementById('viewAllBtn').addEventListener('click', () => {
+          const all = Object.entries(employees);
+          if (all.length === 0) showToast('No employees found', 'error');
+          else showEmployeeDropdown(all);
+        });
+        document.getElementById('deleteEmployeeBtn').addEventListener('click', () => {
+          if (!currentEmployeeId){ showToast('No employee selected', 'error'); return; }
+          deleteEmployee(currentEmployeeId);
+        });
+
+        // Import / Export buttons
+        document.getElementById('importBtn').addEventListener('click', (e) => {
+          e.preventDefault();
+          document.querySelector('.export-menu')?.removeAttribute('open');
+          triggerImport();
+        });
+        document.getElementById('exportCurrentBtn').addEventListener('click', (e) => {
+          e.preventDefault();
+          exportCurrentEmployee();
+          document.querySelector('.export-menu')?.removeAttribute('open');
+        });
+        document.getElementById('exportAllBtn').addEventListener('click', (e) => {
+          e.preventDefault();
+          exportAllEmployees();
+          document.querySelector('.export-menu')?.removeAttribute('open');
+        });
+
+        // Search
+        const searchInput = document.getElementById('employeeSearch');
+        searchInput.addEventListener('input', (e) => {
+          const q = e.target.value.trim();
+          if (q) showEmployeeDropdown(searchEmployees(q));
+          else document.getElementById('employeeDropdown').classList.remove('active');
+        });
+
+        // Click-outside: close dropdown and details menu
+        document.addEventListener('click', (e) => {
+          if (!e.target.closest('.tb-search')) {
+            document.getElementById('employeeDropdown').classList.remove('active');
+          }
+          if (!e.target.closest('.export-menu')) {
+            document.querySelector('.export-menu')?.removeAttribute('open');
+          }
+        });
+
+        // Code buttons
+        document.querySelectorAll('.code-btn').forEach(btn => btn.addEventListener('click', handleCodeButtonClick));
+      }
+
+      // Stamp today's full date into the sub-bar hint
+      function renderTodayInHint(){
+        const hint = document.getElementById('hintBar');
+        if (!hint) return;
+        const todayStr = today.toLocaleDateString(undefined, {
+          weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
+        });
+        hint.innerHTML = `<b>Today:</b> ${todayStr} &nbsp;·&nbsp; select a code, then click days to mark.`;
+      }
+
+      function applyCalendarModeFromQuery(){
+        const darkMode = document.getElementById('darkmode');
+        if (!darkMode) return;
+
+        const requestedMode = new URLSearchParams(window.location.search).get('calendarMode');
+        if (requestedMode === 'dark') {
+          darkMode.checked = true;
+        } else if (requestedMode === 'light') {
+          darkMode.checked = false;
+        }
+      }
+
+      // -------- Init --------
+      document.addEventListener('DOMContentLoaded', function(){
+        loadFromStorage();
+        currentYear = currentActualYear;
+        applyCalendarModeFromQuery();
+        if (currentEmployeeId && employees[currentEmployeeId]) loadEmployee(currentEmployeeId);
+        updateEmployeeDisplay();
+        updateCalendar();
+        initializeControls();
+        renderTodayInHint();
+        scrollToCurrentMonthOnMobile();
+      });
+    })();
+  </script>
+</body>
+</html>
