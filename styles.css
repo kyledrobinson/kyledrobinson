@@ -551,10 +551,6 @@ body.goal3-body #mind-mubbles.mubble-surprise::before {
   letter-spacing: 0.18em !important;
 }
 
-body.goal3-body .footer-panel {
-  border-bottom-color: transparent !important;
-}
-
 body.goal3-body #mind-mubbles .mubble-rail {
   min-height: 0 !important;
   overflow: visible !important;
