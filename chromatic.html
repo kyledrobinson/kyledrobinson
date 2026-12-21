@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chromatic | Kyle Robinson</title>
+  <meta name="description" content="A colour tool that turns one seed colour into a tone scale, an interface palette, contrast checks and copy-ready CSS.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kyledrobinson.com/chromatic.html">
+  <meta property="og:site_name" content="Kyle Robinson">
+  <meta property="og:title" content="Chromatic | Kyle Robinson">
+  <meta property="og:description" content="A colour tool that turns one seed colour into a tone scale, an interface palette, contrast checks and copy-ready CSS.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://kyledrobinson.com/chromatic.html">
+  <meta name="twitter:card" content="summary">
+  <script>
+    (function () {
+      const modeKey = "goal3-display-mode";
+      try {
+        document.documentElement.dataset.mode = window.localStorage.getItem(modeKey) || "day";
+      } catch (error) {
+        document.documentElement.dataset.mode = "day";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="view-project.css?v=ziggys-layout-12">
+  <style>
+    /* Heading fix: break the title only at the camelCase word boundaries
+       (marked with <wbr>) instead of chopping mid-word. Edit freely. */
+    .project-copy-panel h1.case-title {
+      max-width: 16ch;
+      font-size: clamp(2rem, 6.5vw, 4.6rem);
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+
+    .cs-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 14px; }
+    .cs-shot { margin: 0; text-align: left; }
+    .cs-shot a { display: block; border-radius: 16px; overflow: hidden; border: 1px solid rgba(120, 150, 190, 0.32); }
+    .cs-shot img { display: block; width: 100%; height: auto; }
+    .cs-shot figcaption { margin-top: 9px; font-size: 0.88rem; line-height: 1.5; opacity: 0.86; }
+    .cs-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .cs-note { font-size: 0.88rem; line-height: 1.55; opacity: 0.82; }
+    ol.content-list { padding-left: 1.3em; }
+    @media (min-width: 981px) { .spread-full { grid-column: 1 / -1; min-height: 0; } }
+  </style>
+</head>
+<body class="view-project-body">
+  <div id="bubbles" aria-hidden="true"></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="wavyGradient1" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"></stop>
+        <stop offset="55%" stop-color="#4aaeff" stop-opacity="0.54"></stop>
+        <stop offset="100%" stop-color="#1677cf" stop-opacity="0.1"></stop>
+      </linearGradient>
+      <linearGradient id="wavyGradient2" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.48"></stop>
+        <stop offset="60%" stop-color="#84c7ff" stop-opacity="0.44"></stop>
+        <stop offset="100%" stop-color="#1aa5ef" stop-opacity="0.16"></stop>
+      </linearGradient>
+      <linearGradient id="wavyGradient3" x1="1" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#5f6fe8" stop-opacity="0.1"></stop>
+        <stop offset="62%" stop-color="#42c7ff" stop-opacity="0.44"></stop>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0.22"></stop>
+      </linearGradient>
+      <linearGradient id="wavyGradient4" x1="1" y1="1" x2="0" y2="0">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"></stop>
+        <stop offset="55%" stop-color="#1bbf9a" stop-opacity="0.32"></stop>
+        <stop offset="100%" stop-color="#1aa5ef" stop-opacity="0.08"></stop>
+      </linearGradient>
+      <symbol id="vp-badge-app" viewBox="0 0 16 16">
+        <rect x="2.2" y="2.2" width="11.6" height="11.6" rx="2.3" fill="none" stroke="currentColor" stroke-width="1.2"></rect>
+        <path d="M5 5.1h6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></path>
+      </symbol>
+      <symbol id="vp-badge-print" viewBox="0 0 16 16">
+        <path d="M4.4 5.1V2.9h7.2v2.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"></path>
+        <rect x="3.1" y="6.1" width="9.8" height="4.4" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.2"></rect>
+        <path d="M4.7 10.5h6.6v2.6H4.7z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"></path>
+      </symbol>
+      <symbol id="vp-badge-layout" viewBox="0 0 16 16">
+        <rect x="2.5" y="2.5" width="11" height="11" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.2"></rect>
+        <path d="M5.5 2.9v10.2M10.5 2.9v10.2M2.9 6h10.2" fill="none" stroke="currentColor" stroke-width="1.1"></path>
+      </symbol>
+      <symbol id="vp-badge-vector" viewBox="0 0 16 16">
+        <circle cx="4.1" cy="11.7" r="1.5" fill="none" stroke="currentColor" stroke-width="1.2"></circle>
+        <circle cx="12" cy="4.1" r="1.5" fill="none" stroke="currentColor" stroke-width="1.2"></circle>
+        <circle cx="12.1" cy="11.8" r="1.5" fill="none" stroke="currentColor" stroke-width="1.2"></circle>
+        <path d="M5.3 10.8l5.5-5.7M5.6 11.3h4.9" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"></path>
+      </symbol>
+      <symbol id="vp-badge-photo" viewBox="0 0 16 16">
+        <rect x="2.4" y="3.1" width="11.2" height="9.8" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.2"></rect>
+        <circle cx="6" cy="6.5" r="1.2" fill="none" stroke="currentColor" stroke-width="1.1"></circle>
+        <path d="M4.4 11l2.5-2.6 1.7 1.7 1.4-1.4 1.6 2.3" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
+      </symbol>
+      <symbol id="vp-badge-code" viewBox="0 0 16 16">
+        <path d="M6.1 4.3L2.9 8l3.2 3.7M9.9 4.3L13.1 8l-3.2 3.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path>
+      </symbol>
+      <symbol id="vp-badge-motion" viewBox="0 0 16 16">
+        <path d="M2.5 9.6c1.2-2 2.3-3 3.5-3s2.1.9 3.2 2.1c1.1 1.2 1.9 1.8 3 1.8.6 0 1.2-.2 1.8-.6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></path>
+        <path d="M2.5 6.6c1.2-2 2.3-3 3.5-3s2.1.9 3.2 2.1c1.1 1.2 1.9 1.8 3 1.8.6 0 1.2-.2 1.8-.6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.72"></path>
+      </symbol>
+      <symbol id="vp-badge-cube" viewBox="0 0 16 16">
+        <path d="M8 2.6l4.8 2.7v5.4L8 13.4l-4.8-2.7V5.3L8 2.6z" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"></path>
+        <path d="M8 2.8v10.3M3.4 5.5L8 8l4.6-2.5" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"></path>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main class="project-shell">
+    <header class="project-topbar" aria-label="Project navigation">
+      <a class="brand-mark" href="index.html#top" aria-label="Back to Kyle Robinson portfolio home">
+        <span class="brand-orb" aria-hidden="true">K</span>
+        <span>Kyle Robinson</span>
+      </a>
+      <nav class="project-nav-actions" aria-label="Project actions">
+        <a class="button-link" href="index.html#work-timeline">Back to work</a>
+        <button class="mode-toggle" id="project-mode-toggle" type="button" aria-pressed="false">Night Mode</button>
+      </nav>
+    </header>
+
+    <section class="project-hero">
+      <div class="panel project-copy-panel">
+        <p class="project-kicker">Colour tool / Web app</p>
+        <h1 class="case-title">Chromatic</h1>
+        <p class="project-summary">Colour intelligence, applied. One seed colour becomes a perceptual tone scale, a set of interface colours, harmonies, contrast checks and a stylesheet ready to copy.</p>
+        <div class="project-badges" aria-label="Project tools and process">
+          <span class="project-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#vp-badge-vector"></use></svg><span>Colour</span></span>
+          <span class="project-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#vp-badge-app"></use></svg><span>Web App</span></span>
+          <span class="project-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#vp-badge-code"></use></svg><span>TypeScript</span></span>
+          <span class="project-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#vp-badge-print"></use></svg><span>Print-aware</span></span>
+        </div>
+        <div class="cs-links">
+          <a class="button-link" href="https://shimm3r.com/" target="_blank" rel="noopener">Open Chromatic</a>
+          <a class="button-link" href="https://github.com/kyledrobinson/chromatic" target="_blank" rel="noopener">View the code</a>
+        </div>
+      </div>
+
+      <aside class="panel project-fact-panel">
+        <p class="project-kicker">At a glance</p>
+        <dl class="fact-grid">
+          <div>
+            <dt>Project type</dt>
+            <dd>Design tool / Web app</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>Next.js, React and TypeScript</dd>
+          </div>
+          <div>
+            <dt>Colour model</dt>
+            <dd>OKLCH, with sRGB and Display P3 output</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>Live at shimm3r.com; tested before each deploy</dd>
+          </div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="project-grid">
+      <article class="panel spread spread-wide">
+        <p class="spread-eyebrow">The idea</p>
+        <h2>From a swatch to a system</h2>
+        <p>Most colour tools hand back a swatch. A working design needs more than that: lighter and darker steps that stay in the same family, colours for surfaces, text and borders, proof that the text is readable, and values that can be pasted into a stylesheet or sent to a printer. Chromatic starts from one colour and produces all of it, and it is the colour tool a print and brand designer wanted to have.</p>
+      </article>
+
+      <article class="panel spread">
+        <p class="spread-eyebrow">How it works</p>
+        <h2>One seed, five outputs</h2>
+        <ol class="content-list">
+          <li><strong>Seed.</strong> Enter a hex code, use the picker, or try a sample. The seed can be locked, or left to follow the light where you are.</li>
+          <li><strong>Values.</strong> The same colour as HEX, RGB, HSL, OKLCH, Display P3 and an estimated CMYK.</li>
+          <li><strong>Tone scale.</strong> Ten steps from 50 to 900, each at a different OKLCH lightness, with less chroma near white and black.</li>
+          <li><strong>Interface colours and harmonies.</strong> Canvas, surface, primary, text, border and accent roles shown on a sample dashboard, plus analogous, complementary, triadic and split-complement sets.</li>
+          <li><strong>Contrast and export.</strong> White and black on the seed against the WCAG targets, then one stylesheet with sRGB fallbacks, OKLCH, Display P3 and light and dark surfaces.</li>
+        </ol>
+      </article>
+
+      <article class="panel spread">
+        <p class="spread-eyebrow">What's inside</p>
+        <h2>The parts worth opening</h2>
+        <ul class="content-list">
+          <li><strong>Shimmer.</strong> A colour story built from the time of day. With permission it adds local weather, using coordinates rounded to 0.1 of a degree, and a 24-hour timeline in 15-minute steps.</li>
+          <li><strong>Gradient paths.</strong> The same two colours blended four ways (sRGB, OKLab, and OKLCH by the shorter and longer hue) to show why the route matters.</li>
+          <li><strong>Three-colour mix and Display P3.</strong> A triangle mixer, and a comparison of how much chroma each gamut can hold.</li>
+          <li><strong>In context.</strong> The palette applied to an interface, an editorial layout, packaging and a data view.</li>
+          <li><strong>Colour-vision previews.</strong> Protan, deutan and tritan approximations beside the contrast results.</li>
+        </ul>
+      </article>
+
+      <article class="panel spread spread-wide">
+        <p class="spread-eyebrow">Pieces of the system</p>
+        <h2>Screens from the live site</h2>
+        <div class="cs-shots">
+          <figure class="cs-shot">
+            <a href="assets/chromatic/lab.webp" target="_blank" rel="noopener"><img src="assets/chromatic/lab.webp" alt="Chromatic lab showing the headline From a swatch to a system, a seed colour field and a live preview card" width="1389" height="868" loading="lazy" decoding="async"></a>
+            <figcaption>The lab: seed colour on the left, live preview with its tone strip on the right.</figcaption>
+          </figure>
+          <figure class="cs-shot">
+            <a href="assets/chromatic/tone-scale.webp" target="_blank" rel="noopener"><img src="assets/chromatic/tone-scale.webp" alt="Chromatic tone scale with ten violet steps from tone 50 to tone 900, each with a hex code and lightness" width="1389" height="868" loading="lazy" decoding="async"></a>
+            <figcaption>Tone scale: ten steps by OKLCH lightness, each one click to copy.</figcaption>
+          </figure>
+          <figure class="cs-shot">
+            <a href="assets/chromatic/contrast.webp" target="_blank" rel="noopener"><img src="assets/chromatic/contrast.webp" alt="Chromatic contrast checker showing white and black text ratios on the seed colour and colour-vision previews" width="1389" height="868" loading="lazy" decoding="async"></a>
+            <figcaption>Contrast checker with colour-vision previews underneath.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="panel spread">
+        <p class="spread-eyebrow">Under the hood</p>
+        <h2>Honest about its limits</h2>
+        <p>The colour maths is written out in the project rather than pulled from a library: conversions between sRGB, OKLab, OKLCH and Display P3, gamut limits, and the blending paths. Tests run before each deploy, and a failed test stops the publish.</p>
+        <ul class="content-list">
+          <li>CMYK values are estimates. Final press values depend on the printer's ICC profile, ink and paper, and the page says so.</li>
+          <li>Colour-vision previews are approximate, and the page says that too.</li>
+          <li>Weather is optional. Coordinates are rounded before they go to the weather service, and the choice lasts only while the page is open.</li>
+        </ul>
+      </article>
+
+      <article class="panel spread spread-wide">
+        <p class="spread-eyebrow">Why it's here</p>
+        <h2>Why this project belongs in the portfolio</h2>
+        <p>It joins the two halves of the work. Eighteen years of print and brand design decide what the tool should answer; the front-end build makes it answer in a browser. It also rests on a written comparison of existing colour tools and design systems, summarised on the site.</p>
+      </article>
+
+    </section>
+
+    <footer class="footer-panel" aria-label="Copyright and contact links">
+      <p><strong>&copy; 2026 Kyle Robinson.</strong></p>
+      <nav class="footer-socials" aria-label="Social and contact links">
+        <a class="footer-social-link" href="https://github.com/kyledrobinson" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M12 2.25A9.75 9.75 0 0 0 8.92 21.26c.49.09.67-.21.67-.47v-1.67c-2.74.6-3.32-1.17-3.32-1.17-.45-1.14-1.1-1.44-1.1-1.44-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.33 1.08 2.9.82.09-.64.35-1.08.63-1.33-2.19-.25-4.5-1.1-4.5-4.87 0-1.08.39-1.96 1.02-2.65-.1-.25-.44-1.26.1-2.62 0 0 .83-.27 2.72 1.01a9.42 9.42 0 0 1 4.96 0c1.89-1.28 2.72-1.01 2.72-1.01.54 1.36.2 2.37.1 2.62.63.69 1.02 1.57 1.02 2.65 0 3.78-2.31 4.62-4.51 4.86.36.31.68.92.68 1.86v2.76c0 .26.18.57.68.47A9.75 9.75 0 0 0 12 2.25Z"/>
+          </svg>
+        </a>
+        <a class="footer-social-link" href="https://x.com/Kyle_D_Robinson" target="_blank" rel="noopener" aria-label="X">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M14.2 10.16 21.8 2h-1.8l-6.6 7.08L8.13 2H2.05l7.97 10.7L2.05 21.25h1.8l6.97-7.48 5.57 7.48h6.08l-8.27-11.09Zm-2.47 2.65-.8-1.07L4.5 3.36h2.77l5.18 6.95.8 1.07 6.75 8.55h-2.77l-5.5-7.12Z"/>
+          </svg>
+        </a>
+        <a class="footer-social-link" href="https://www.youtube.com/@FunDumb/playlists" target="_blank" rel="noopener" aria-label="YouTube playlists">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M21.6 7.2a3.04 3.04 0 0 0-2.14-2.15C17.57 4.55 12 4.55 12 4.55s-5.57 0-7.46.5A3.04 3.04 0 0 0 2.4 7.2 31.83 31.83 0 0 0 1.9 12a31.83 31.83 0 0 0 .5 4.8 3.04 3.04 0 0 0 2.14 2.15c1.89.5 7.46.5 7.46.5s5.57 0 7.46-.5a3.04 3.04 0 0 0 2.14-2.15 31.83 31.83 0 0 0 .5-4.8 31.83 31.83 0 0 0-.5-4.8ZM10 15.5v-7l6 3.5-6 3.5Z"/>
+          </svg>
+        </a>
+        <a class="footer-social-link" href="mailto:hello@kyledrobinson.com" aria-label="Email hello@kyledrobinson.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M4.75 5.5h14.5A2.75 2.75 0 0 1 22 8.25v7.5a2.75 2.75 0 0 1-2.75 2.75H4.75A2.75 2.75 0 0 1 2 15.75v-7.5A2.75 2.75 0 0 1 4.75 5.5Zm0 1.5c-.25 0-.49.07-.69.2l7.37 5.05c.35.24.79.24 1.14 0l7.37-5.05c-.2-.13-.44-.2-.69-.2H4.75Zm15.75 2.02-7.08 4.85a2.5 2.5 0 0 1-2.84 0L3.5 9.02v6.73c0 .69.56 1.25 1.25 1.25h14.5c.69 0 1.25-.56 1.25-1.25V9.02Z"/>
+          </svg>
+        </a>
+      </nav>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const modeKey = "goal3-display-mode";
+      const modeToggle = document.getElementById("project-mode-toggle");
+
+      function setProjectMode(mode) {
+        const nextMode = mode === "night" ? "night" : "day";
+        document.documentElement.dataset.mode = nextMode;
+
+        if (modeToggle) {
+          modeToggle.textContent = nextMode === "night" ? "Day Mode" : "Night Mode";
+          modeToggle.setAttribute("aria-pressed", nextMode === "night" ? "true" : "false");
+          modeToggle.classList.toggle("is-night", nextMode === "night");
+        }
+
+        try {
+          window.localStorage.setItem(modeKey, nextMode);
+        } catch (error) {
+          // Storage is optional. The page still switches modes in the current session.
+        }
+      }
+
+      if (modeToggle) {
+        modeToggle.addEventListener("click", function () {
+          setProjectMode(document.documentElement.dataset.mode === "night" ? "day" : "night");
+        });
+      }
+
+      document.documentElement.dataset.projectModeReady = "true";
+      setProjectMode(document.documentElement.dataset.mode);
+    })();
+  </script>
+  <script>
+    (function () {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+      }
+
+      const script = document.createElement("script");
+      script.src = "wavyLines.js?v=ziggys-layout-12";
+      script.defer = true;
+      document.body.appendChild(script);
+    })();
+  </script>
+</body>
+</html>
