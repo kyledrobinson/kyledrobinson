@@ -12,7 +12,12 @@
   <meta property="og:description" content="A poker study and hand-replay application: learn what a solver does, play many variants against bots, review hands, and design new games.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://kyledrobinson.com/poker-hand-lab.html">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://kyledrobinson.com/assets/social/poker-hand-lab.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Poker Hand Lab, a project by Kyle Robinson">
+  <meta name="twitter:image" content="https://kyledrobinson.com/assets/social/poker-hand-lab.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <script>
     (function () {
       const modeKey = "goal3-display-mode";
@@ -24,6 +29,7 @@
     })();
   </script>
   <link rel="stylesheet" href="view-project.css?v=ziggys-layout-12">
+  <link rel="stylesheet" href="site-preview.css?v=1">
   <style>
     /* Heading fix: break the title only at the camelCase word boundaries
        (marked with <wbr>) instead of chopping mid-word. Edit freely. */
@@ -131,6 +137,7 @@
           <span class="project-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#vp-badge-cube"></use></svg><span>Game Design</span></span>
         </div>
         <div class="cs-links">
+          <a class="button-link" href="https://lab.kyledrobinson.com/" target="_blank" rel="noopener">Open the lab (invite only)</a>
           <a class="button-link" href="https://github.com/kyledrobinson/poker_hand_lab" target="_blank" rel="noopener">View the code</a>
         </div>
       </div>
@@ -152,11 +159,19 @@
           </div>
           <div>
             <dt>Status</dt>
-            <dd>Running; study only, not connected to any live game</dd>
+            <dd>Live at lab.kyledrobinson.com, by invitation; study only</dd>
           </div>
         </dl>
       </aside>
     </section>
+
+    <figure class="site-preview">
+      <a href="https://lab.kyledrobinson.com/" target="_blank" rel="noopener" aria-label="Open lab.kyledrobinson.com">
+        <span class="site-bar" aria-hidden="true"><i></i><i></i><i></i><b>lab.kyledrobinson.com</b><em>Invite only ↗</em></span>
+        <img src="assets/previews/poker-hand-lab.webp" alt="Poker Hand Lab with a six-player hand on the flop" width="1400" height="875" decoding="async">
+      </a>
+      <figcaption>Inside the lab. The public address opens on a sign-in page, and new accounts need an invite code.</figcaption>
+    </figure>
 
     <section class="project-grid">
       <article class="panel spread spread-wide">
@@ -183,10 +198,6 @@
         <p class="spread-eyebrow">On screen</p>
         <h2>Screens from the application</h2>
         <div class="cs-shots">
-          <figure class="cs-shot">
-            <a href="assets/poker-hand-lab/play.webp" target="_blank" rel="noopener"><img src="assets/poker-hand-lab/play.webp" alt="Poker Hand Lab play tab with a game picker, a table and a solver advice panel" width="1400" height="875" loading="lazy" decoding="async"></a>
-            <figcaption>Play: pick a game and deal, with advice beside the table.</figcaption>
-          </figure>
           <figure class="cs-shot">
             <a href="assets/poker-hand-lab/solver.webp" target="_blank" rel="noopener"><img src="assets/poker-hand-lab/solver.webp" alt="Poker Hand Lab solver tab showing a shove or fold chart for short stacks" width="1400" height="875" loading="lazy" decoding="async"></a>
             <figcaption>Solver: shove or fold at ten big blinds, solved in a fraction of a second.</figcaption>

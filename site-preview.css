@@ -1,0 +1,37 @@
+/* Browser-style preview with the site's real domain. Used on homepage cards and case study pages. */
+.site-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  box-sizing: border-box;
+  height: 34px;
+  padding: 0 14px;
+  background: #13202f;
+  color: #dbe8f3;
+  font: 600 0.78rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.01em;
+  text-align: left;
+}
+.site-bar i { width: 9px; height: 9px; border-radius: 50%; background: #41566b; }
+.site-bar i:nth-child(1) { background: #ff6f61; }
+.site-bar i:nth-child(2) { background: #f5c04f; }
+.site-bar i:nth-child(3) { background: #4fd08a; }
+.site-bar b { margin-left: 8px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.site-bar em { margin-left: auto; font-style: normal; font-weight: 500; opacity: 0.78; white-space: nowrap; }
+
+.timeline-media.has-site { display: flex; flex-direction: column; }
+.timeline-media.has-site .site-bar { padding-right: 56px; }
+.timeline-media.has-site .timeline-media-link { flex: 1 1 0; min-height: 0; overflow: hidden; }
+.timeline-media.has-site img { object-position: top center; }
+
+.site-preview { margin: 18px 0; }
+.site-preview a { display: block; overflow: hidden; border-radius: 20px; border: 1px solid rgba(120, 150, 190, 0.36); box-shadow: 0 24px 60px rgba(16, 34, 53, 0.18); text-decoration: none; }
+.site-preview a:focus-visible { outline: 3px solid #35b6ff; outline-offset: 3px; }
+.site-preview .site-bar { height: 42px; padding: 0 18px; font-size: 0.9rem; }
+.site-preview img { display: block; width: 100%; height: auto; }
+.site-preview figcaption { margin: 10px 4px 0; font-size: 0.88rem; line-height: 1.5; opacity: 0.86; }
+@media (max-width: 640px) {
+  .site-preview a { border-radius: 14px; }
+  .site-preview .site-bar em { display: none; }
+}

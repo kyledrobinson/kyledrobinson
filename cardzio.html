@@ -12,7 +12,12 @@
   <meta property="og:description" content="A trading-card collection tracker for Pokémon and hockey: what is owned, what is missing, what it is worth, and what each pack gave.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://kyledrobinson.com/cardzio.html">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://kyledrobinson.com/assets/social/cardzio.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cardzio, a project by Kyle Robinson">
+  <meta name="twitter:image" content="https://kyledrobinson.com/assets/social/cardzio.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <script>
     (function () {
       const modeKey = "goal3-display-mode";
@@ -24,6 +29,7 @@
     })();
   </script>
   <link rel="stylesheet" href="view-project.css?v=ziggys-layout-12">
+  <link rel="stylesheet" href="site-preview.css?v=1">
   <style>
     /* Heading fix: break the title only at the camelCase word boundaries
        (marked with <wbr>) instead of chopping mid-word. Edit freely. */
@@ -159,6 +165,14 @@
       </aside>
     </section>
 
+    <figure class="site-preview">
+      <a href="https://cardzio.kyledrobinson.com/" target="_blank" rel="noopener" aria-label="Open cardzio.kyledrobinson.com">
+        <span class="site-bar" aria-hidden="true"><i></i><i></i><i></i><b>cardzio.kyledrobinson.com</b><em>Visit ↗</em></span>
+        <img src="assets/previews/cardzio.webp" alt="Cardzio dashboard with collection totals, a card showcase and set progress" width="1374" height="868" decoding="async">
+      </a>
+      <figcaption>The public demo, running on sample data.</figcaption>
+    </figure>
+
     <section class="project-grid">
       <article class="panel spread spread-wide">
         <p class="spread-eyebrow">The idea</p>
@@ -194,10 +208,6 @@
         <p class="spread-eyebrow">Pieces of the system</p>
         <h2>Screens from the live demo</h2>
         <div class="cs-shots">
-          <figure class="cs-shot">
-            <a href="assets/cardzio/dashboard.webp" target="_blank" rel="noopener"><img src="assets/cardzio/dashboard.webp" alt="Cardzio dashboard showing collection value, total spent, cards owned, packs opened, a showcase row and set progress bars" width="1389" height="868" loading="lazy" decoding="async"></a>
-            <figcaption>Dashboard: totals, a showcase of the best pulls, and progress on each set.</figcaption>
-          </figure>
           <figure class="cs-shot">
             <a href="assets/cardzio/pack-log.webp" target="_blank" rel="noopener"><img src="assets/cardzio/pack-log.webp" alt="Cardzio pack log listing opened packs with their pulls and cost per pack" width="1389" height="868" loading="lazy" decoding="async"></a>
             <figcaption>Pack log: every pack opened, its best pull, and what it cost.</figcaption>

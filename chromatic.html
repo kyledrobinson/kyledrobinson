@@ -12,7 +12,12 @@
   <meta property="og:description" content="A colour tool that turns one seed colour into a tone scale, an interface palette, contrast checks and copy-ready CSS.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://kyledrobinson.com/chromatic.html">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://kyledrobinson.com/assets/social/chromatic.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Chromatic, a project by Kyle Robinson">
+  <meta name="twitter:image" content="https://kyledrobinson.com/assets/social/chromatic.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <script>
     (function () {
       const modeKey = "goal3-display-mode";
@@ -24,6 +29,7 @@
     })();
   </script>
   <link rel="stylesheet" href="view-project.css?v=ziggys-layout-12">
+  <link rel="stylesheet" href="site-preview.css?v=1">
   <style>
     /* Heading fix: break the title only at the camelCase word boundaries
        (marked with <wbr>) instead of chopping mid-word. Edit freely. */
@@ -159,6 +165,14 @@
       </aside>
     </section>
 
+    <figure class="site-preview">
+      <a href="https://shimm3r.com/" target="_blank" rel="noopener" aria-label="Open shimm3r.com">
+        <span class="site-bar" aria-hidden="true"><i></i><i></i><i></i><b>shimm3r.com</b><em>Visit ↗</em></span>
+        <img src="assets/previews/chromatic.webp" alt="Chromatic lab with a violet seed colour and live preview" width="1374" height="868" decoding="async">
+      </a>
+      <figcaption>The colour lab, following the local time of day.</figcaption>
+    </figure>
+
     <section class="project-grid">
       <article class="panel spread spread-wide">
         <p class="spread-eyebrow">The idea</p>
@@ -194,10 +208,6 @@
         <p class="spread-eyebrow">Pieces of the system</p>
         <h2>Screens from the live site</h2>
         <div class="cs-shots">
-          <figure class="cs-shot">
-            <a href="assets/chromatic/lab.webp" target="_blank" rel="noopener"><img src="assets/chromatic/lab.webp" alt="Chromatic lab showing the headline From a swatch to a system, a seed colour field and a live preview card" width="1389" height="868" loading="lazy" decoding="async"></a>
-            <figcaption>The lab: seed colour on the left, live preview with its tone strip on the right.</figcaption>
-          </figure>
           <figure class="cs-shot">
             <a href="assets/chromatic/tone-scale.webp" target="_blank" rel="noopener"><img src="assets/chromatic/tone-scale.webp" alt="Chromatic tone scale with ten violet steps from tone 50 to tone 900, each with a hex code and lightness" width="1389" height="868" loading="lazy" decoding="async"></a>
             <figcaption>Tone scale: ten steps by OKLCH lightness, each one click to copy.</figcaption>

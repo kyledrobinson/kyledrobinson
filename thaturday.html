@@ -12,7 +12,12 @@
   <meta property="og:description" content="A one-page control board that turns a project tracker into a tiered dashboard with freshness tags, star ranking and a print queue.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://kyledrobinson.com/thaturday.html">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://kyledrobinson.com/assets/social/thaturday.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Thaturday HQ, a project by Kyle Robinson">
+  <meta name="twitter:image" content="https://kyledrobinson.com/assets/social/thaturday.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <script>
     (function () {
       const modeKey = "goal3-display-mode";
@@ -24,6 +29,7 @@
     })();
   </script>
   <link rel="stylesheet" href="view-project.css?v=ziggys-layout-12">
+  <link rel="stylesheet" href="site-preview.css?v=1">
   <style>
     /* Heading fix: break the title only at the camelCase word boundaries
        (marked with <wbr>) instead of chopping mid-word. Edit freely. */
@@ -128,7 +134,11 @@
           <span class="project-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#vp-badge-layout"></use></svg><span>Dashboard</span></span>
           <span class="project-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#vp-badge-app"></use></svg><span>Interface Design</span></span>
           <span class="project-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#vp-badge-code"></use></svg><span>HTML / CSS / JS</span></span>
-          <span class="project-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#vp-badge-code"></use></svg><span>PHP + MySQL</span></span>
+          <span class="project-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#vp-badge-code"></use></svg><span>PHP + Apps Script</span></span>
+        </div>
+        <div class="cs-links">
+          <a class="button-link" href="https://thaturday.com/" target="_blank" rel="noopener">Open Thaturday HQ</a>
+          <a class="button-link" href="https://github.com/kyledrobinson/thaturday" target="_blank" rel="noopener">View the code</a>
         </div>
       </div>
 
@@ -141,19 +151,27 @@
           </div>
           <div>
             <dt>Stack</dt>
-            <dd>One HTML page, with a PHP and MySQL back end</dd>
+            <dd>One HTML page, a small PHP feed and Google Apps Script</dd>
           </div>
           <div>
             <dt>Scale</dt>
-            <dd>31 projects across three tiers</dd>
+            <dd>32 projects across three tiers</dd>
           </div>
           <div>
             <dt>Status</dt>
-            <dd>Private tool; shown here in screenshots only</dd>
+            <dd>Live at thaturday.com, synced from the tracker</dd>
           </div>
         </dl>
       </aside>
     </section>
+
+    <figure class="site-preview">
+      <a href="https://thaturday.com/" target="_blank" rel="noopener" aria-label="Open thaturday.com">
+        <span class="site-bar" aria-hidden="true"><i></i><i></i><i></i><b>thaturday.com</b><em>Visit ↗</em></span>
+        <img src="assets/previews/thaturday.webp" alt="Thaturday HQ board with totals and project cards" width="1374" height="868" decoding="async">
+      </a>
+      <figcaption>The live board, synced from the tracker.</figcaption>
+    </figure>
 
     <section class="project-grid">
       <article class="panel spread spread-wide">
@@ -167,7 +185,7 @@
         <h2>Tiers, freshness and a next action</h2>
         <ul class="content-list">
           <li><strong>Three tiers.</strong> Focus, core and active, and parked. Parked projects stay folded away until asked for.</li>
-          <li><strong>Freshness tags.</strong> Each card shows its status and how long ago it was last touched.</li>
+          <li><strong>Freshness tags.</strong> Each card shows its status and how long ago its code was last pushed to GitHub.</li>
           <li><strong>Star ranking and priority.</strong> A quick way to order projects inside a tier.</li>
           <li><strong>Next action.</strong> One line per card, so opening the board ends in doing something.</li>
           <li><strong>Filters and totals.</strong> Counts across the top, and one-click views by tier or priority.</li>
@@ -175,22 +193,10 @@
         </ul>
       </article>
 
-      <article class="panel spread spread-wide">
-        <p class="spread-eyebrow">On screen</p>
-        <h2>The board</h2>
-        <div class="cs-shots">
-          <figure class="cs-shot">
-            <a href="assets/thaturday/board.webp" target="_blank" rel="noopener"><img src="assets/thaturday/board.webp" alt="Thaturday HQ dashboard with totals, tier filters and project cards in the tier 1 focus section" width="1400" height="875" loading="lazy" decoding="async"></a>
-            <figcaption>The focus tier, with totals and filters above it.</figcaption>
-          </figure>
-        </div>
-        <p class="cs-note">A few private rows are hidden in this screenshot. The live board is a private tool and is not linked from here.</p>
-      </article>
-
-      <article class="panel spread">
+      <article class="panel spread spread-full">
         <p class="spread-eyebrow">Under the hood</p>
         <h2>Small on purpose</h2>
-        <p>The board is a single hand-written HTML page with no framework. The tracker spreadsheet stays the source of truth, and edits made on the board are saved in the browser. A small PHP and MySQL back end (two tables: projects and the print queue) is included for running it as a shared page.</p>
+        <p>The board is a single hand-written HTML page with no framework. The tracker spreadsheet stays private and stays the source of truth: a script on the sheet releases only the columns the board is allowed to show, and a small PHP feed adds each project's last GitHub push, then remembers the answer for ten minutes. Change a row in the sheet and the board follows. Anything a visitor edits stays in their own browser.</p>
       </article>
 
       <article class="panel spread spread-full">
